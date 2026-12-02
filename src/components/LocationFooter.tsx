@@ -1,0 +1,156 @@
+import { ExternalLink, Lock, MapPin, MessageCircle, Phone, User } from 'lucide-react';
+import { CLINIC_INFO, buildWhatsAppUrl } from '../data/clinicData';
+import { ToothLogo } from './ToothLogo';
+
+interface LocationFooterProps {
+  onOpenAdmin: () => void;
+  onOpenPatientPortal: () => void;
+}
+
+export function LocationFooter({ onOpenAdmin, onOpenPatientPortal }: LocationFooterProps) {
+  const footerWhatsAppHref = buildWhatsAppUrl(
+    'Hello Care Dental Clinic, I need directions or appointment details.'
+  );
+
+  return (
+    <footer className="bg-slate-50 border-t border-slate-200 pt-14 pb-24 md:pb-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Location & Directions Card */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D9488]">
+                <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Visit Care Dental Clinic</span>
+              </div>
+
+              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+                Easy to Reach in Mazgaon &amp; Byculla
+              </h2>
+
+              <p className="mt-3 text-base sm:text-lg font-medium text-[#0F172A] leading-relaxed">
+                {CLINIC_INFO.fullAddress}
+              </p>
+
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                Conveniently situated near Anjeer Wadi on Dr. Mascarenhas Road, minutes from
+                Dockyard Road and Byculla stations.
+              </p>
+
+              <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a
+                  href={CLINIC_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors min-h-[46px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:ring-offset-2"
+                >
+                  <span>Get Directions on Google Maps</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={CLINIC_INFO.phoneHref}
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 font-semibold text-sm px-5 py-3 rounded-xl transition-colors min-h-[46px] whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:ring-offset-2"
+                >
+                  <Phone className="w-4 h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
+                  <span>{CLINIC_INFO.phoneDisplay}</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Clean Architectural Location Visual Card (no stock photos) */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-[#F0FDFA] border border-teal-200/80 p-6">
+                <div className="flex items-start justify-between gap-4 pb-4 border-b border-teal-200/60">
+                  <div>
+                    <p className="text-xs font-semibold text-[#0F766E]">Landmark &amp; Access</p>
+                    <p className="text-base font-bold text-[#0F172A] mt-1">
+                      Mazagaon Mansion
+                    </p>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      Dr. Mascarenhas Road, Anjeer Wadi
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white border border-teal-200 text-[#0D9488] shrink-0">
+                    <MapPin className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                </div>
+
+                <div className="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-600">Mon – Fri</span>
+                    <span className="font-semibold text-[#0F172A] tabular-nums">
+                      11:00 AM – 7:30 PM
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-600">Saturday</span>
+                    <span className="font-semibold text-[#0F172A] tabular-nums">
+                      11:00 AM – 3:30 PM
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-600">Sunday</span>
+                    <span className="font-medium text-slate-500">Closed</span>
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-teal-200/60">
+                  <a
+                    href={footerWhatsAppHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D9488] hover:text-[#0F766E] transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Message clinic desk on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Quiet Copyright Footer */}
+        <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+          <div className="flex items-center gap-2 text-[#0F172A] font-semibold">
+            <ToothLogo className="w-4 h-4 text-[#0D9488]" />
+            <span>{CLINIC_INFO.name}</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href="#treatments" className="hover:text-[#0F172A] transition-colors">
+              Treatments
+            </a>
+            <a href="#why-choose-us" className="hover:text-[#0F172A] transition-colors">
+              Why Choose Us
+            </a>
+            <a href="#timings-location" className="hover:text-[#0F172A] transition-colors">
+              Book Appointment
+            </a>
+            <button
+              type="button"
+              onClick={onOpenPatientPortal}
+              className="inline-flex items-center gap-1 text-slate-600 hover:text-[#0D9488] transition-colors cursor-pointer"
+            >
+              <User className="w-3 h-3" aria-hidden="true" />
+              <span>Patient Login</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="inline-flex items-center gap-1 text-slate-500 hover:text-[#0D9488] transition-colors cursor-pointer"
+            >
+              <Lock className="w-3 h-3" aria-hidden="true" />
+              <span>Admin Login</span>
+            </button>
+          </div>
+
+          <p className="text-xs text-slate-500">
+            &copy; {new Date().getFullYear()} {CLINIC_INFO.name}. Mazgaon, Mumbai.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

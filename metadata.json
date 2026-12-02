@@ -1,0 +1,6 @@
+{
+  "name": "Care Dental Clinic",
+  "description": "Gentle, pain-free dental care in Mazgaon & Byculla, Mumbai. Book appointments online or via WhatsApp for checkups, root canals, implants, and family dentistry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

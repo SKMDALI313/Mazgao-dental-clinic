@@ -129,7 +129,7 @@ export function DatePickerField({
   return (
     <div ref={containerRef} className="relative">
       {/* Quick open day selector buttons */}
-      <div className="flex flex-wrap gap-2 mb-2.5" role="group" aria-label="Quick date selection">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2" role="group" aria-label="Quick date selection">
         {quickOpenDays.map((item) => {
           const isSelected = value === item.iso;
           return (
@@ -140,7 +140,7 @@ export function DatePickerField({
                 onChange(item.iso);
                 setIsOpen(false);
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                 isSelected
                   ? 'bg-[#F0FDFA] border-[#0D9488] text-[#0F766E]'
                   : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
@@ -159,7 +159,7 @@ export function DatePickerField({
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border bg-white text-left text-sm transition-colors cursor-pointer min-h-[46px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
+        className={`w-full flex items-center justify-between gap-3 px-3 py-2 sm:px-4 sm:py-3 rounded-xl border bg-white text-left text-[13px] sm:text-sm transition-colors cursor-pointer min-h-[40px] sm:min-h-[46px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
           error ? 'border-red-400' : 'border-slate-200 hover:border-slate-300'
         }`}
       >
@@ -169,12 +169,12 @@ export function DatePickerField({
         <Calendar className="w-4 h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
       </button>
 
-      <p className="mt-1.5 text-xs text-slate-500">
+      <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-xs text-slate-500">
         Mon–Sat open · Sundays are closed and disabled
       </p>
 
       {error && (
-        <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
+        <p role="alert" className="mt-1 text-xs font-medium text-red-600">
           {error}
         </p>
       )}
@@ -184,20 +184,20 @@ export function DatePickerField({
         <div
           role="dialog"
           aria-label="Choose appointment date"
-          className="absolute left-0 right-0 sm:right-auto sm:w-80 mt-2 z-30 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg"
+          className="absolute left-0 right-0 sm:right-auto sm:w-80 mt-2 z-30 rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-lg"
         >
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center justify-between mb-2.5 sm:mb-3">
             <button
               type="button"
               onClick={handlePrevMonth}
               disabled={!canGoPrev}
               aria-label="Previous month"
-              className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <span className="text-sm font-semibold text-[#0F172A]">
+            <span className="text-xs sm:text-sm font-semibold text-[#0F172A]">
               {MONTH_NAMES[viewMonth - 1]} {viewYear}
             </span>
 
@@ -205,13 +205,13 @@ export function DatePickerField({
               type="button"
               onClick={handleNextMonth}
               aria-label="Next month"
-              className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-7 gap-1 text-center mb-1.5">
+          <div className="grid grid-cols-7 gap-1 text-center mb-1">
             {WEEKDAY_HEADERS.map((wd, idx) => (
               <span
                 key={wd}
@@ -227,7 +227,7 @@ export function DatePickerField({
           <div className="grid grid-cols-7 gap-1">
             {calendarCells.map((cell, index) => {
               if (!cell.day || !cell.iso) {
-                return <span key={`empty-${index}`} className="h-9" />;
+                return <span key={`empty-${index}`} className="h-8 sm:h-9" />;
               }
 
               const dow = getDayOfWeekFromIso(cell.iso);
@@ -246,7 +246,7 @@ export function DatePickerField({
                     setIsOpen(false);
                   }}
                   title={isSunday ? 'Closed on Sundays' : formatIsoDateReadable(cell.iso)}
-                  className={`h-9 rounded-lg text-xs font-medium tabular-nums transition-colors ${
+                  className={`h-8 sm:h-9 rounded-lg text-xs font-medium tabular-nums transition-colors ${
                     isSelected
                       ? 'bg-[#0D9488] text-white font-semibold cursor-pointer'
                       : isDisabled

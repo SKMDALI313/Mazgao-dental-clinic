@@ -13,46 +13,46 @@ export function LocationFooter({ onOpenAdmin, onOpenPatientPortal }: LocationFoo
   );
 
   return (
-    <footer className="bg-slate-50 border-t border-slate-200 pt-14 pb-24 md:pb-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <footer className="bg-slate-50 border-t border-slate-200 pt-8 pb-20 sm:pt-14 md:pb-12">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6">
         {/* Location & Directions Card */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D9488]">
-                <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-[#0D9488]">
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
                 <span>Visit Care Dental Clinic</span>
               </div>
 
-              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+              <h2 className="mt-1.5 sm:mt-2 text-lg sm:text-3xl font-bold text-[#0F172A] tracking-tight">
                 Easy to Reach in Mazgaon &amp; Byculla
               </h2>
 
-              <p className="mt-3 text-base sm:text-lg font-medium text-[#0F172A] leading-relaxed">
+              <p className="mt-2 sm:mt-3 text-sm sm:text-lg font-medium text-[#0F172A] leading-relaxed">
                 {CLINIC_INFO.fullAddress}
               </p>
 
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Conveniently situated near Anjeer Wadi on Dr. Mascarenhas Road, minutes from
                 Dockyard Road and Byculla stations.
               </p>
 
-              <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="mt-4 sm:mt-6 grid grid-cols-1 sm:flex sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
                 <a
                   href={CLINIC_INFO.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors min-h-[46px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl transition-colors min-h-[40px] sm:min-h-[46px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:ring-offset-2"
                 >
                   <span>Get Directions on Google Maps</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
                 </a>
 
                 <a
                   href={CLINIC_INFO.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 font-semibold text-sm px-5 py-3 rounded-xl transition-colors min-h-[46px] whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 font-semibold text-xs sm:text-sm px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl transition-colors min-h-[40px] sm:min-h-[46px] whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:ring-offset-2"
                 >
-                  <Phone className="w-4 h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
+                  <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
                   <span>{CLINIC_INFO.phoneDisplay}</span>
                 </a>
               </div>
@@ -60,23 +60,23 @@ export function LocationFooter({ onOpenAdmin, onOpenPatientPortal }: LocationFoo
 
             {/* Clean Architectural Location Visual Card (no stock photos) */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#F0FDFA] border border-teal-200/80 p-6">
-                <div className="flex items-start justify-between gap-4 pb-4 border-b border-teal-200/60">
+              <div className="rounded-xl sm:rounded-2xl bg-[#F0FDFA] border border-teal-200/80 p-4 sm:p-6">
+                <div className="flex items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-teal-200/60">
                   <div>
-                    <p className="text-xs font-semibold text-[#0F766E]">Landmark &amp; Access</p>
-                    <p className="text-base font-bold text-[#0F172A] mt-1">
+                    <p className="text-[11px] sm:text-xs font-semibold text-[#0F766E]">Landmark &amp; Access</p>
+                    <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5 sm:mt-1">
                       Mazagaon Mansion
                     </p>
-                    <p className="text-xs text-slate-600 mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
                       Dr. Mascarenhas Road, Anjeer Wadi
                     </p>
                   </div>
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white border border-teal-200 text-[#0D9488] shrink-0">
-                    <MapPin className="w-5 h-5" aria-hidden="true" />
+                  <span className="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white border border-teal-200 text-[#0D9488] shrink-0">
+                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                   </span>
                 </div>
 
-                <div className="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
+                <div className="mt-3 sm:mt-4 space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-slate-700">
                   <div className="flex items-center justify-between">
                     <span className="text-slate-600">Mon – Fri</span>
                     <span className="font-semibold text-[#0F172A] tabular-nums">
@@ -95,12 +95,12 @@ export function LocationFooter({ onOpenAdmin, onOpenPatientPortal }: LocationFoo
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-teal-200/60">
+                <div className="mt-3.5 pt-3 sm:mt-5 sm:pt-4 border-t border-teal-200/60">
                   <a
                     href={footerWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D9488] hover:text-[#0F766E] transition-colors"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0D9488] hover:text-[#0F766E] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Message clinic desk on WhatsApp</span>
@@ -112,13 +112,13 @@ export function LocationFooter({ onOpenAdmin, onOpenPatientPortal }: LocationFoo
         </div>
 
         {/* Quiet Copyright Footer */}
-        <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+        <div className="mt-6 pt-4 sm:mt-10 sm:pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm text-slate-500">
           <div className="flex items-center gap-2 text-[#0F172A] font-semibold">
             <ToothLogo className="w-4 h-4 text-[#0D9488]" />
             <span>{CLINIC_INFO.name}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:gap-x-5 sm:gap-y-2">
             <a href="#treatments" className="hover:text-[#0F172A] transition-colors">
               Treatments
             </a>
@@ -146,7 +146,7 @@ export function LocationFooter({ onOpenAdmin, onOpenPatientPortal }: LocationFoo
             </button>
           </div>
 
-          <p className="text-xs text-slate-500">
+          <p className="text-[11px] sm:text-xs text-slate-500">
             &copy; {new Date().getFullYear()} {CLINIC_INFO.name}. Mazgaon, Mumbai.
           </p>
         </div>

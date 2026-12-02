@@ -39,23 +39,23 @@ export function WhyChooseUs() {
   return (
     <section
       id="why-choose-us"
-      className="py-14 sm:py-20 bg-[#F0FDFA]/55 border-y border-slate-200/80"
+      className="py-8 sm:py-20 bg-[#F0FDFA]/55 border-y border-slate-200/80"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
           {/* Left Editorial Intro + Custom Clinical SVG Illustration */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold text-[#0D9488]">Why Choose Us</p>
-            <h2 className="mt-2 text-2xl sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
+            <p className="text-xs sm:text-sm font-semibold text-[#0D9488]">Why Choose Us</p>
+            <h2 className="mt-1 sm:mt-2 text-xl sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
               Clinical Precision With a Calm Neighborhood Touch
             </h2>
-            <p className="mt-3 text-base text-slate-600 leading-relaxed">
+            <p className="mt-1.5 sm:mt-3 text-[13px] sm:text-base text-slate-600 leading-relaxed">
               We designed Care Dental Clinic to feel organized, hygienic, and predictable—removing
               the guesswork and anxiety from routine and specialized dental visits.
             </p>
 
             {/* Clean Custom Clinical Hygiene SVG Graphic */}
-            <div className="mt-7 rounded-2xl border border-teal-200/80 bg-white p-6">
+            <div className="mt-4 sm:mt-7 rounded-xl sm:rounded-2xl border border-teal-200/80 bg-white p-3.5 sm:p-6">
               <svg
                 viewBox="0 0 360 150"
                 fill="none"
@@ -147,7 +147,7 @@ export function WhyChooseUs() {
                   <rect x="20" y="63" width="24" height="4" rx="2" fill="#94A3B8" />
                 </g>
               </svg>
-              <div className="mt-4 flex items-center justify-between text-xs text-slate-600 font-medium">
+              <div className="mt-2.5 sm:mt-4 flex items-center justify-between text-[11px] sm:text-xs text-slate-600 font-medium">
                 <span>1. Sealed Sterilization</span>
                 <span aria-hidden="true">·</span>
                 <span>2. Gentle Treatment</span>
@@ -158,29 +158,36 @@ export function WhyChooseUs() {
           </div>
 
           {/* Right 2x2 Structured Pillars */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-5">
             {CARE_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between"
+                  className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 flex flex-col justify-between"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#F0FDFA] text-[#0D9488] border border-teal-200/80">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
+                  <div className="flex items-start gap-3 sm:block">
+                    <div className="flex items-center justify-between gap-3 shrink-0">
+                      <span className="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#F0FDFA] text-[#0D9488] border border-teal-200/80">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                       </span>
-                      <span className="text-xs font-semibold text-slate-400 tabular-nums">
+                      <span className="hidden sm:inline text-xs font-semibold text-slate-400 tabular-nums">
                         {pillar.number}
                       </span>
                     </div>
-                    <h3 className="mt-4 text-base sm:text-lg font-semibold text-[#0F172A]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                      {pillar.description}
-                    </p>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2 sm:block">
+                        <h3 className="sm:mt-4 text-sm sm:text-lg font-semibold text-[#0F172A]">
+                          {pillar.title}
+                        </h3>
+                        <span className="sm:hidden text-[11px] font-semibold text-slate-400 tabular-nums">
+                          {pillar.number}
+                        </span>
+                      </div>
+                      <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {pillar.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );

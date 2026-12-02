@@ -233,54 +233,54 @@ export function AnalyticsTab({
   }, [appointments, patients]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* 1. Revenue & Collection Overview */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
-          <div className="flex items-start justify-between gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <section className="lg:col-span-7 rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 space-y-3.5 sm:space-y-5">
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
             <div>
-              <p className="text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
+              <p className="text-[11px] sm:text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
                 <IndianRupee className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Revenue &amp; Collections</span>
               </p>
-              <h2 className="text-lg font-bold text-[#0F172A] mt-1">
+              <h2 className="text-base sm:text-lg font-bold text-[#0F172A] mt-0.5 sm:mt-1">
                 Billed vs. Pending Dues (₹ INR)
               </h2>
             </div>
-            <span className="px-2.5 py-1 rounded-lg bg-[#F0FDFA] border border-teal-200 text-xs font-semibold text-[#0F766E] tabular-nums">
+            <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#F0FDFA] border border-teal-200 text-[11px] sm:text-xs font-semibold text-[#0F766E] tabular-nums shrink-0">
               {revenueStats.collectionRate}% Collected
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <p className="text-xs font-medium text-slate-500">Total Billed</p>
-              <p className="text-xl font-bold text-[#0F172A] tabular-nums mt-1">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4">
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-4">
+              <p className="text-[10px] sm:text-xs font-medium text-slate-500">Total Billed</p>
+              <p className="text-sm sm:text-xl font-bold text-[#0F172A] tabular-nums mt-0.5 sm:mt-1 truncate">
                 {formatINR(revenueStats.totalBilled)}
               </p>
             </div>
-            <div className="rounded-xl border border-teal-200 bg-[#F0FDFA] p-4">
-              <p className="text-xs font-medium text-[#0F766E]">Collected (Paid)</p>
-              <p className="text-xl font-bold text-[#0D9488] tabular-nums mt-1">
+            <div className="rounded-xl border border-teal-200 bg-[#F0FDFA] p-2.5 sm:p-4">
+              <p className="text-[10px] sm:text-xs font-medium text-[#0F766E]">Paid</p>
+              <p className="text-sm sm:text-xl font-bold text-[#0D9488] tabular-nums mt-0.5 sm:mt-1 truncate">
                 {formatINR(revenueStats.collected)}
               </p>
             </div>
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-              <p className="text-xs font-medium text-amber-800">Pending Dues</p>
-              <p className="text-xl font-bold text-amber-900 tabular-nums mt-1">
+            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-2.5 sm:p-4">
+              <p className="text-[10px] sm:text-xs font-medium text-amber-800">Pending</p>
+              <p className="text-sm sm:text-xl font-bold text-amber-900 tabular-nums mt-0.5 sm:mt-1 truncate">
                 {formatINR(revenueStats.pendingDues)}
               </p>
             </div>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-600 tabular-nums">
+          <div className="space-y-1.5 sm:space-y-2">
+            <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-600 tabular-nums">
               <span>Collection Progress</span>
               <span className="font-semibold text-[#0F172A]">
                 {formatINR(revenueStats.collected)} / {formatINR(revenueStats.totalBilled)}
               </span>
             </div>
-            <div className="w-full h-3 rounded-full bg-amber-100 overflow-hidden">
+            <div className="w-full h-2.5 sm:h-3 rounded-full bg-amber-100 overflow-hidden">
               <div
                 className="h-full bg-[#0D9488] rounded-full transition-all duration-300"
                 style={{ width: `${revenueStats.collectionRate}%` }}
@@ -290,16 +290,16 @@ export function AnalyticsTab({
         </section>
 
         {/* Payment Method Split Donut */}
-        <section className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col justify-between">
+        <section className="lg:col-span-5 rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 flex flex-col justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#0D9488]">Payment Mode Split</p>
-            <h3 className="text-lg font-bold text-[#0F172A] mt-1">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#0D9488]">Payment Mode Split</p>
+            <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mt-0.5 sm:mt-1">
               UPI / GPay vs. Cash vs. Card
             </h3>
           </div>
 
-          <div className="mt-5 flex flex-col sm:flex-row items-center gap-6">
-            <div className="relative w-32 h-32 shrink-0">
+          <div className="mt-3.5 sm:mt-5 flex flex-row items-center gap-4 sm:gap-6">
+            <div className="relative w-24 h-24 sm:w-32 sm:h-32 shrink-0">
               <svg viewBox="0 0 110 110" className="w-full h-full -rotate-90">
                 <circle
                   cx="55"
@@ -324,27 +324,27 @@ export function AnalyticsTab({
                 ))}
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="text-[10px] font-semibold text-slate-500">Paid</span>
-                <span className="text-xs font-bold text-[#0F172A] tabular-nums">
+                <span className="text-[9px] sm:text-[10px] font-semibold text-slate-500">Paid</span>
+                <span className="text-[11px] sm:text-xs font-bold text-[#0F172A] tabular-nums">
                   {formatINR(revenueStats.collected)}
                 </span>
               </div>
             </div>
 
-            <div className="flex-1 w-full space-y-3">
+            <div className="flex-1 w-full space-y-2 sm:space-y-3 min-w-0">
               {paymentDonutSegments.map((seg) => (
-                <div key={seg.label} className="flex items-center justify-between text-xs sm:text-sm">
-                  <div className="flex items-center gap-2">
+                <div key={seg.label} className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                     <span
                       className="w-2.5 h-2.5 rounded-xs shrink-0"
                       style={{ backgroundColor: seg.color }}
                       aria-hidden="true"
                     />
-                    <span className="font-medium text-[#0F172A]">{seg.label}</span>
+                    <span className="font-medium text-[#0F172A] truncate">{seg.label}</span>
                   </div>
-                  <div className="tabular-nums text-right">
+                  <div className="tabular-nums text-right shrink-0">
                     <span className="font-bold text-[#0F172A]">{formatINR(seg.amount)}</span>
-                    <span className="text-xs text-slate-500 ml-1.5">({seg.pct}%)</span>
+                    <span className="text-[11px] sm:text-xs text-slate-500 ml-1">({seg.pct}%)</span>
                   </div>
                 </div>
               ))}
@@ -354,34 +354,34 @@ export function AnalyticsTab({
       </div>
 
       {/* 2. Top Treatments & 3. Patient Retention */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
         {/* Top Treatments Horizontal Bar Breakdown */}
-        <section className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
+        <section className="lg:col-span-7 rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 space-y-3.5 sm:space-y-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
+              <p className="text-[11px] sm:text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
                 <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Procedure Performance</span>
               </p>
-              <h3 className="text-lg font-bold text-[#0F172A] mt-1">
+              <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mt-0.5 sm:mt-1">
                 Top Treatments by Revenue &amp; Volume
               </h3>
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {topTreatments.map((item) => (
-              <div key={item.name} className="space-y-1.5">
-                <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
+              <div key={item.name} className="space-y-1 sm:space-y-1.5">
+                <div className="flex items-center justify-between gap-2 sm:gap-3 text-xs sm:text-sm">
                   <span className="font-semibold text-[#0F172A] truncate">{item.name}</span>
                   <div className="flex items-center gap-2 shrink-0 tabular-nums">
-                    <span className="text-xs text-slate-500">
+                    <span className="text-[11px] sm:text-xs text-slate-500">
                       {item.volume} {item.volume === 1 ? 'case' : 'cases'}
                     </span>
                     <span className="font-bold text-[#0D9488]">{formatINR(item.revenue)}</span>
                   </div>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                <div className="w-full h-2 sm:h-2.5 rounded-full bg-slate-100 overflow-hidden">
                   <div
                     className="h-full rounded-full bg-[#0D9488]"
                     style={{ width: `${item.widthPct}%` }}
@@ -393,32 +393,32 @@ export function AnalyticsTab({
         </section>
 
         {/* Patient Retention & Recall Rate */}
-        <section className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col justify-between space-y-5">
+        <section className="lg:col-span-5 rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 flex flex-col justify-between space-y-3.5 sm:space-y-5">
           <div>
-            <p className="text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
               <Repeat className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Retention &amp; Recall Health</span>
             </p>
-            <h3 className="text-lg font-bold text-[#0F172A] mt-1">
+            <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mt-0.5 sm:mt-1">
               New vs. Returning Patients
             </h3>
 
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-                <p className="text-xs text-slate-500">New (1 visit)</p>
-                <p className="text-xl font-bold text-[#0F172A] tabular-nums mt-0.5">
+            <div className="mt-3 sm:mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3.5">
+                <p className="text-[11px] sm:text-xs text-slate-500">New (1 visit)</p>
+                <p className="text-base sm:text-xl font-bold text-[#0F172A] tabular-nums mt-0.5">
                   {retentionStats.newPatients}
                 </p>
               </div>
-              <div className="rounded-xl border border-teal-200 bg-[#F0FDFA] p-3.5">
-                <p className="text-xs text-[#0F766E]">Returning (2+ visits)</p>
-                <p className="text-xl font-bold text-[#0D9488] tabular-nums mt-0.5">
+              <div className="rounded-xl border border-teal-200 bg-[#F0FDFA] p-2.5 sm:p-3.5">
+                <p className="text-[11px] sm:text-xs text-[#0F766E]">Returning (2+ visits)</p>
+                <p className="text-base sm:text-xl font-bold text-[#0D9488] tabular-nums mt-0.5">
                   {retentionStats.returningPatients} ({retentionStats.retentionPct}%)
                 </p>
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4 space-y-2 text-xs">
+            <div className="mt-3 sm:mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-3 sm:p-4 space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-amber-900 font-medium">Inactive (90–179 days)</span>
                 <span className="font-bold text-amber-900 tabular-nums">
@@ -431,7 +431,7 @@ export function AnalyticsTab({
                   {retentionStats.overdue180Count} patients
                 </span>
               </div>
-              <div className="pt-2 border-t border-amber-200/80 flex items-center justify-between">
+              <div className="pt-1.5 sm:pt-2 border-t border-amber-200/80 flex items-center justify-between">
                 <span className="text-[#0F172A] font-semibold">Pending Recall Reminders</span>
                 <span className="font-bold text-[#0F172A] tabular-nums">
                   {retentionStats.pendingReminders}
@@ -443,7 +443,7 @@ export function AnalyticsTab({
           <button
             type="button"
             onClick={onGoToRecallTracker}
-            className="w-full inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold px-4 py-3 rounded-xl transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 sm:py-3 rounded-xl transition-colors cursor-pointer"
           >
             <span>Send Pending WhatsApp Recalls</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -452,49 +452,49 @@ export function AnalyticsTab({
       </div>
 
       {/* 4. Appointment Conversion & Peak Hours */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section className="lg:col-span-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <section className="lg:col-span-6 rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 space-y-3 sm:space-y-4">
           <div>
-            <p className="text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Appointment Conversion</span>
             </p>
-            <h3 className="text-lg font-bold text-[#0F172A] mt-1">
+            <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mt-0.5 sm:mt-1">
               Booking Outcomes ({conversionAndPeakStats.total} Total)
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-2.5 sm:p-3">
               <p className="text-[11px] font-semibold text-amber-800">Pending</p>
-              <p className="text-lg font-bold text-[#0F172A] tabular-nums mt-1">
+              <p className="text-base sm:text-lg font-bold text-[#0F172A] tabular-nums mt-0.5 sm:mt-1">
                 {conversionAndPeakStats.pending}
               </p>
               <p className="text-[11px] text-amber-800 tabular-nums">
                 {conversionAndPeakStats.pendingPct}%
               </p>
             </div>
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-2.5 sm:p-3">
               <p className="text-[11px] font-semibold text-emerald-800">Confirmed</p>
-              <p className="text-lg font-bold text-[#0F172A] tabular-nums mt-1">
+              <p className="text-base sm:text-lg font-bold text-[#0F172A] tabular-nums mt-0.5 sm:mt-1">
                 {conversionAndPeakStats.confirmed}
               </p>
               <p className="text-[11px] text-emerald-800 tabular-nums">
                 {conversionAndPeakStats.confirmedPct}%
               </p>
             </div>
-            <div className="rounded-xl border border-teal-200 bg-[#F0FDFA] p-3">
+            <div className="rounded-xl border border-teal-200 bg-[#F0FDFA] p-2.5 sm:p-3">
               <p className="text-[11px] font-semibold text-[#0F766E]">Completed</p>
-              <p className="text-lg font-bold text-[#0F172A] tabular-nums mt-1">
+              <p className="text-base sm:text-lg font-bold text-[#0F172A] tabular-nums mt-0.5 sm:mt-1">
                 {conversionAndPeakStats.completed}
               </p>
               <p className="text-[11px] text-[#0F766E] tabular-nums">
                 {conversionAndPeakStats.completedPct}%
               </p>
             </div>
-            <div className="rounded-xl border border-red-200 bg-red-50/60 p-3">
+            <div className="rounded-xl border border-red-200 bg-red-50/60 p-2.5 sm:p-3">
               <p className="text-[11px] font-semibold text-red-700">Cancelled</p>
-              <p className="text-lg font-bold text-[#0F172A] tabular-nums mt-1">
+              <p className="text-base sm:text-lg font-bold text-[#0F172A] tabular-nums mt-0.5 sm:mt-1">
                 {conversionAndPeakStats.cancelled}
               </p>
               <p className="text-[11px] text-red-700 tabular-nums">
@@ -504,42 +504,42 @@ export function AnalyticsTab({
           </div>
         </section>
 
-        <section className="lg:col-span-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+        <section className="lg:col-span-6 rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 space-y-3 sm:space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
+              <p className="text-[11px] sm:text-xs font-semibold text-[#0D9488] flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Chair Availability Planning</span>
               </p>
-              <h3 className="text-lg font-bold text-[#0F172A] mt-1">
+              <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mt-0.5 sm:mt-1">
                 Peak Clinic Hours &amp; Busiest Slot
               </h3>
             </div>
-            <span className="px-2.5 py-1 rounded-lg bg-[#F0FDFA] border border-teal-200 text-xs font-semibold text-[#0F766E]">
+            <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#F0FDFA] border border-teal-200 text-[11px] sm:text-xs font-semibold text-[#0F766E]">
               Peak: {conversionAndPeakStats.busiestBucket?.label}
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 pt-2 items-end h-36">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-1 sm:pt-2 items-end h-28 sm:h-36">
             {conversionAndPeakStats.buckets.map((bucket) => (
-              <div key={bucket.label} className="flex flex-col items-center h-full justify-end gap-2">
-                <span className="text-xs font-bold text-[#0F172A] tabular-nums">
+              <div key={bucket.label} className="flex flex-col items-center h-full justify-end gap-1.5 sm:gap-2">
+                <span className="text-[11px] sm:text-xs font-bold text-[#0F172A] tabular-nums">
                   {bucket.count} visits
                 </span>
-                <div className="w-full max-w-[64px] flex-1 flex items-end bg-slate-100 rounded-xl overflow-hidden">
+                <div className="w-full max-w-[48px] sm:max-w-[64px] flex-1 flex items-end bg-slate-100 rounded-lg sm:rounded-xl overflow-hidden">
                   <div
-                    className="w-full bg-[#0D9488] rounded-t-xl transition-all duration-300"
+                    className="w-full bg-[#0D9488] rounded-t-lg sm:rounded-t-xl transition-all duration-300"
                     style={{ height: `${bucket.heightPct}%` }}
                   />
                 </div>
-                <span className="text-[11px] text-slate-600 text-center font-medium leading-tight">
+                <span className="text-[10px] sm:text-[11px] text-slate-600 text-center font-medium leading-tight">
                   {bucket.label}
                 </span>
               </div>
             ))}
           </div>
 
-          <p className="text-xs text-slate-500 pt-2 border-t border-slate-100">
+          <p className="text-[11px] sm:text-xs text-slate-500 pt-2 border-t border-slate-100">
             Highest chair demand on{' '}
             <strong className="text-[#0F172A]">
               {conversionAndPeakStats.busiestDay?.label ?? 'Weekdays'}

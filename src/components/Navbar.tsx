@@ -13,13 +13,13 @@ export function Navbar({ onOpenAdmin, onOpenPatientPortal }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-      <div className="max-w-6xl mx-auto h-14 md:h-16 px-3 sm:px-6 flex items-center justify-between gap-2 md:gap-6">
+      <div className="max-w-6xl mx-auto h-12 md:h-16 px-3 sm:px-6 flex items-center justify-between gap-2 md:gap-6">
         <a
           href="#top"
-          className="flex items-center gap-2 text-[#0F172A] font-semibold tracking-tight text-sm sm:text-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] rounded-lg"
+          className="flex items-center gap-2 text-[#0F172A] font-semibold tracking-tight text-[13px] sm:text-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] rounded-lg"
         >
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#F0FDFA] text-[#0D9488] border border-teal-200/80 shrink-0">
-            <ToothLogo className="w-5 h-5" />
+          <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#F0FDFA] text-[#0D9488] border border-teal-200/80 shrink-0">
+            <ToothLogo className="w-4 h-4 sm:w-5 sm:h-5" />
           </span>
           <span className="font-[var(--font-heading)]">{CLINIC_INFO.name}</span>
         </a>
@@ -81,9 +81,9 @@ export function Navbar({ onOpenAdmin, onOpenPatientPortal }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenPatientPortal}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white text-[#0F172A] text-[11px] font-semibold px-2.5 py-1.5 whitespace-nowrap shrink-0 cursor-pointer min-h-[36px]"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white text-[#0F172A] text-[11px] font-semibold px-2 py-1 whitespace-nowrap shrink-0 cursor-pointer min-h-[32px]"
           >
-            <User className="w-3.5 h-3.5 text-[#0D9488] shrink-0" aria-hidden="true" />
+            <User className="w-3 h-3 text-[#0D9488] shrink-0" aria-hidden="true" />
             <span>Track Status</span>
           </button>
 
@@ -92,7 +92,7 @@ export function Navbar({ onOpenAdmin, onOpenPatientPortal }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-white text-[#0F172A] cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white text-[#0F172A] cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>

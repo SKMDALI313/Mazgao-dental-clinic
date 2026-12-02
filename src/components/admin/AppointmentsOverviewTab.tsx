@@ -309,62 +309,62 @@ export function AppointmentsOverviewTab({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Top 4 KPI Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-slate-500">Today&apos;s Appointments</p>
-            <CalendarCheck className="w-4 h-4 text-[#0D9488]" aria-hidden="true" />
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4">
+        <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
+          <div className="flex items-center justify-between gap-1.5">
+            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 leading-tight">Today&apos;s Visits</p>
+            <CalendarCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
           </div>
-          <p className="mt-2.5 text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">
+          <p className="mt-1.5 sm:mt-2.5 text-lg sm:text-3xl font-bold text-[#0F172A] tabular-nums">
             {kpis.todayCount}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Scheduled for today (IST)</p>
+          <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-slate-500">Scheduled today</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-slate-500">Pending Approvals</p>
-            <Clock className="w-4 h-4 text-amber-600" aria-hidden="true" />
+        <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
+          <div className="flex items-center justify-between gap-1.5">
+            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 leading-tight">Pending</p>
+            <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600 shrink-0" aria-hidden="true" />
           </div>
-          <p className="mt-2.5 text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">
+          <p className="mt-1.5 sm:mt-2.5 text-lg sm:text-3xl font-bold text-[#0F172A] tabular-nums">
             {kpis.pendingCount}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Website &amp; desk requests awaiting confirm</p>
+          <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-slate-500">Awaiting confirm</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-slate-500">Overdue Patients (90+ days)</p>
-            <Users className="w-4 h-4 text-red-600" aria-hidden="true" />
+        <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
+          <div className="flex items-center justify-between gap-1.5">
+            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 leading-tight">Overdue (90d+)</p>
+            <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600 shrink-0" aria-hidden="true" />
           </div>
-          <p className="mt-2.5 text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">
+          <p className="mt-1.5 sm:mt-2.5 text-lg sm:text-3xl font-bold text-[#0F172A] tabular-nums">
             {kpis.overdueCount}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Eligible for WhatsApp recall</p>
+          <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-slate-500">Recall eligible</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-[#F0FDFA] p-5">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-[#0F766E]">Total Revenue Collected</p>
-            <IndianRupee className="w-4 h-4 text-[#0D9488]" aria-hidden="true" />
+        <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-[#F0FDFA] p-3 sm:p-5">
+          <div className="flex items-center justify-between gap-1.5">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#0F766E] leading-tight">Collected</p>
+            <IndianRupee className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
           </div>
-          <p className="mt-2.5 text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">
+          <p className="mt-1.5 sm:mt-2.5 text-lg sm:text-3xl font-bold text-[#0F172A] tabular-nums">
             {formatINR(kpis.revenueTotal)}
           </p>
-          <p className="mt-1 text-xs text-[#0F766E]">Paid clinic invoices</p>
+          <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-[#0F766E]">Paid invoices</p>
         </div>
       </div>
 
       {/* Appointments Control Bar & Responsive List */}
-      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-        <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white overflow-hidden">
+        <div className="p-3.5 sm:p-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div>
-            <h2 className="text-lg font-bold text-[#0F172A]">
+            <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">
               Appointments Queue (Website + Walk-In Sync)
             </h2>
-            <p className="text-sm text-slate-600 mt-0.5">
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
               Click any patient&apos;s name to open their clinical timeline, or confirm via
               WhatsApp.
             </p>
@@ -373,23 +373,23 @@ export function AppointmentsOverviewTab({
           <button
             type="button"
             onClick={openWalkIn}
-            className="inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-semibold px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[38px] sm:min-h-[44px]"
           >
-            <UserPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
             <span>+ Add Walk-In Patient</span>
           </button>
         </div>
 
         {/* Filters & Search */}
-        <div className="px-5 sm:px-6 py-3.5 bg-slate-50/70 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 bg-slate-50/70 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
             {(['All', 'Today', 'Pending', 'Confirmed', 'Completed'] as FilterOption[]).map(
               (tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setFilter(tab)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     filter === tab
                       ? 'bg-[#0F172A] text-white'
                       : 'bg-white text-slate-600 border border-slate-200 hover:text-[#0F172A]'
@@ -403,7 +403,7 @@ export function AppointmentsOverviewTab({
 
           <div className="relative w-full md:w-72">
             <Search
-              className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+              className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
               aria-hidden="true"
             />
             <input
@@ -411,13 +411,13 @@ export function AppointmentsOverviewTab({
               placeholder="Search patient, mobile, treatment..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+              className="w-full pl-8 sm:pl-9 pr-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
             />
           </div>
         </div>
 
         {filteredAppointments.length === 0 ? (
-          <div className="p-10 text-center">
+          <div className="p-8 sm:p-10 text-center">
             <p className="text-sm font-semibold text-[#0F172A]">
               No appointments match this filter.
             </p>
@@ -437,45 +437,45 @@ export function AppointmentsOverviewTab({
                 );
 
                 return (
-                  <div key={appt.id} className="p-4 space-y-3 bg-white">
-                    <div className="flex items-start justify-between gap-3">
+                  <div key={appt.id} className="p-3 space-y-2.5 bg-white">
+                    <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <button
                           type="button"
                           onClick={() => onOpenPatientProfile(appt.patientId)}
-                          className="font-bold text-base text-[#0F172A] hover:text-[#0D9488] underline-offset-4 hover:underline text-left cursor-pointer"
+                          className="font-bold text-sm text-[#0F172A] hover:text-[#0D9488] underline-offset-4 hover:underline text-left cursor-pointer"
                         >
                           {appt.patientName}
                         </button>
-                        <p className="text-xs text-slate-500 tabular-nums mt-0.5">
+                        <p className="text-[11px] text-slate-500 tabular-nums mt-0.5">
                           {formatMobileDisplay(appt.mobile)} · {appt.source}
                         </p>
                       </div>
                       {renderStatusBadge(appt.status)}
                     </div>
 
-                    <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-3 text-xs space-y-1">
+                    <div className="rounded-lg bg-slate-50 border border-slate-200/70 px-3 py-2 text-xs space-y-0.5">
                       <p className="font-semibold text-[#0F172A]">{appt.treatment}</p>
-                      <p className="text-slate-600 tabular-nums">
+                      <p className="text-[11px] text-slate-600 tabular-nums">
                         {formatIsoDateReadable(appt.dateIso)} · {appt.timeSlot}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-2">
+                    <div className="grid grid-cols-1 gap-1.5">
                       {appt.status === 'Pending' && (
                         <a
                           href={confirmWaHref}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => onUpdateAppointmentStatus(appt.id, 'Confirmed')}
-                          className="w-full inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold px-4 py-2.5 rounded-xl min-h-[42px]"
+                          className="w-full inline-flex items-center justify-center gap-1.5 bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-semibold px-3 py-2 rounded-lg min-h-[36px]"
                         >
-                          <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span>Confirm &amp; Send WhatsApp</span>
                         </a>
                       )}
 
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-2 gap-1.5">
                         {(appt.status === 'Pending' || appt.status === 'Confirmed') && (
                           <button
                             type="button"
@@ -483,9 +483,9 @@ export function AppointmentsOverviewTab({
                               onUpdateAppointmentStatus(appt.id, 'Completed');
                               onOpenPatientProfile(appt.patientId);
                             }}
-                            className="inline-flex items-center justify-center gap-1.5 bg-[#F0FDFA] text-[#0F766E] border border-teal-200 text-xs font-semibold px-3 py-2.5 rounded-xl cursor-pointer min-h-[40px]"
+                            className="inline-flex items-center justify-center gap-1 bg-[#F0FDFA] text-[#0F766E] border border-teal-200 text-[11px] font-semibold px-2.5 py-2 rounded-lg cursor-pointer min-h-[36px]"
                           >
-                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span>Complete Visit</span>
                           </button>
                         )}
@@ -497,7 +497,7 @@ export function AppointmentsOverviewTab({
                               setCancelTargetAppt(appt);
                               setCancelReason('');
                             }}
-                            className="inline-flex items-center justify-center gap-1 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-3 py-2.5 rounded-xl cursor-pointer min-h-[40px]"
+                            className="inline-flex items-center justify-center gap-1 bg-white text-slate-600 border border-slate-200 text-[11px] font-semibold px-2.5 py-2 rounded-lg cursor-pointer min-h-[36px]"
                           >
                             <span>Cancel</span>
                           </button>
@@ -507,7 +507,7 @@ export function AppointmentsOverviewTab({
                       <button
                         type="button"
                         onClick={() => onOpenPatientProfile(appt.patientId)}
-                        className="w-full inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200/70 text-[#0F172A] text-xs font-semibold px-3 py-2.5 rounded-xl cursor-pointer min-h-[40px]"
+                        className="w-full inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200/70 text-[#0F172A] text-[11px] font-semibold px-3 py-2 rounded-lg cursor-pointer min-h-[34px]"
                       >
                         Open Patient Profile (EMR)
                       </button>
@@ -641,11 +641,11 @@ export function AppointmentsOverviewTab({
           role="dialog"
           aria-modal="true"
           aria-labelledby="cancel-appt-title"
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4"
         >
-          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-              <h3 id="cancel-appt-title" className="text-base font-bold text-[#0F172A]">
+          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-xl">
+            <div className="px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 id="cancel-appt-title" className="text-sm sm:text-base font-bold text-[#0F172A]">
                 Cancel Appointment
               </h3>
               <button
@@ -656,8 +656,8 @@ export function AppointmentsOverviewTab({
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleConfirmCancel} className="p-6 space-y-4">
-              <p className="text-sm text-slate-600">
+            <form onSubmit={handleConfirmCancel} className="p-4 sm:p-6 space-y-3 sm:space-y-4">
+              <p className="text-xs sm:text-sm text-slate-600">
                 Cancelling <strong>{cancelTargetAppt.patientName}</strong>&apos;s slot on{' '}
                 <strong className="tabular-nums">
                   {formatIsoDateReadable(cancelTargetAppt.dateIso)} ({cancelTargetAppt.timeSlot})
@@ -667,7 +667,7 @@ export function AppointmentsOverviewTab({
               <div>
                 <label
                   htmlFor="cancel-reason-input"
-                  className="block text-xs font-semibold text-[#0F172A] mb-1.5"
+                  className="block text-[11px] sm:text-xs font-semibold text-[#0F172A] mb-1 sm:mb-1.5"
                 >
                   Optional Clinic Note / Reason (visible in Patient Portal)
                 </label>
@@ -677,20 +677,20 @@ export function AppointmentsOverviewTab({
                   placeholder="e.g., Doctor unavailable — please pick next morning slot"
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                  className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                 />
               </div>
-              <div className="flex items-center justify-end gap-2 pt-2">
+              <div className="flex items-center justify-end gap-2 pt-1 sm:pt-2">
                 <button
                   type="button"
                   onClick={() => setCancelTargetAppt(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
+                  className="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
                 >
                   Keep Appointment
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer"
                 >
                   Confirm Cancellation
                 </button>
@@ -706,13 +706,13 @@ export function AppointmentsOverviewTab({
           role="dialog"
           aria-modal="true"
           aria-labelledby="walkin-modal-title"
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4"
         >
-          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
-            <div className="bg-[#F0FDFA] border-b border-teal-100 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
-              <div className="flex items-center gap-2.5">
+          <div className="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-xl">
+            <div className="bg-[#F0FDFA] border-b border-teal-100 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between sticky top-0 z-10">
+              <div className="flex items-center gap-2">
                 <Plus className="w-4 h-4 text-[#0D9488]" aria-hidden="true" />
-                <h3 id="walkin-modal-title" className="text-base font-bold text-[#0F172A]">
+                <h3 id="walkin-modal-title" className="text-sm sm:text-base font-bold text-[#0F172A]">
                   Register Walk-In Visit
                 </h3>
               </div>
@@ -726,7 +726,7 @@ export function AppointmentsOverviewTab({
               </button>
             </div>
 
-            <form onSubmit={handleWalkInSubmit} className="p-6 space-y-4">
+            <form onSubmit={handleWalkInSubmit} className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
               <PatientPickerWithSafeguards
                 patients={patients}
                 mode={walkInMode}
@@ -753,11 +753,11 @@ export function AppointmentsOverviewTab({
                 onDismissWarning={(sig) => setWalkInDismissedSig(sig)}
                 contextLabel="walk-in visit"
                 extraNewPatientFields={
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                     <div>
                       <label
                         htmlFor="walkin-age"
-                        className="block text-xs font-semibold text-[#0F172A] mb-1.5"
+                        className="block text-[11px] sm:text-xs font-semibold text-[#0F172A] mb-1 sm:mb-1.5"
                       >
                         Age (Optional)
                       </label>
@@ -770,13 +770,13 @@ export function AppointmentsOverviewTab({
                         onChange={(e) =>
                           setWalkInAge(e.target.value.replace(/\D/g, '').slice(0, 3))
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                        className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#0F172A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="walkin-gender"
-                        className="block text-xs font-semibold text-[#0F172A] mb-1.5"
+                        className="block text-[11px] sm:text-xs font-semibold text-[#0F172A] mb-1 sm:mb-1.5"
                       >
                         Gender (Optional)
                       </label>
@@ -786,7 +786,7 @@ export function AppointmentsOverviewTab({
                         onChange={(e) =>
                           setWalkInGender(e.target.value as 'Male' | 'Female' | 'Other' | '')
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                        className="w-full px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                       >
                         <option value="">Select</option>
                         <option value="Female">Female</option>
@@ -798,11 +798,11 @@ export function AppointmentsOverviewTab({
                 }
               />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                 <div>
                   <label
                     htmlFor="walkin-treatment"
-                    className="block text-sm font-medium text-[#0F172A] mb-1.5"
+                    className="block text-xs sm:text-sm font-medium text-[#0F172A] mb-1 sm:mb-1.5"
                   >
                     Treatment
                   </label>
@@ -810,7 +810,7 @@ export function AppointmentsOverviewTab({
                     id="walkin-treatment"
                     value={walkInTreatment}
                     onChange={(e) => setWalkInTreatment(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                   >
                     {TREATMENTS.map((t) => (
                       <option key={t.id} value={t.title}>
@@ -826,7 +826,7 @@ export function AppointmentsOverviewTab({
                 <div>
                   <label
                     htmlFor="walkin-slot"
-                    className="block text-sm font-medium text-[#0F172A] mb-1.5"
+                    className="block text-xs sm:text-sm font-medium text-[#0F172A] mb-1 sm:mb-1.5"
                   >
                     Time Slot (Today)
                   </label>
@@ -835,13 +835,13 @@ export function AppointmentsOverviewTab({
                     type="text"
                     value={walkInSlot}
                     onChange={(e) => setWalkInSlot(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0F172A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-[#0F172A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A] mb-1.5">
+                <label className="block text-xs sm:text-sm font-medium text-[#0F172A] mb-1 sm:mb-1.5">
                   Initial Status
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -850,7 +850,7 @@ export function AppointmentsOverviewTab({
                       key={st}
                       type="button"
                       onClick={() => setWalkInStatus(st)}
-                      className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-lg sm:rounded-xl border text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                         walkInStatus === st
                           ? 'bg-[#F0FDFA] border-[#0D9488] text-[#0F766E]'
                           : 'bg-white border-slate-200 text-slate-600'
@@ -868,17 +868,17 @@ export function AppointmentsOverviewTab({
                 </p>
               )}
 
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex items-center justify-end gap-2 sm:gap-3 pt-1 sm:pt-2">
                 <button
                   type="button"
                   onClick={() => setShowWalkInModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer"
+                  className="bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-semibold px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl cursor-pointer"
                 >
                   Save Walk-In Entry
                 </button>
@@ -894,13 +894,13 @@ export function AppointmentsOverviewTab({
           role="dialog"
           aria-modal="true"
           aria-labelledby="did-you-mean-walkin-title"
-          className="fixed inset-0 z-[60] bg-slate-900/60 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-slate-900/60 flex items-center justify-center p-2.5 sm:p-4"
         >
-          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
-            <div className="bg-amber-50 border-b border-amber-200 px-6 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0" aria-hidden="true" />
-                <h3 id="did-you-mean-walkin-title" className="text-base font-bold text-[#0F172A]">
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-2xl">
+            <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between">
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-amber-700 shrink-0" aria-hidden="true" />
+                <h3 id="did-you-mean-walkin-title" className="text-sm sm:text-base font-bold text-[#0F172A]">
                   Did you mean an existing patient?
                 </h3>
               </div>
@@ -913,10 +913,10 @@ export function AppointmentsOverviewTab({
               </button>
             </div>
 
-            <div className="p-6 space-y-4">
+            <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
               {walkInDuplicateCheck.exactMobileMatch ? (
                 <>
-                  <p className="text-sm text-slate-700">
+                  <p className="text-xs sm:text-sm text-slate-700">
                     The 10-digit mobile number{' '}
                     <strong className="tabular-nums">
                       {formatMobileDisplay(walkInDuplicateCheck.exactMobileMatch.mobile)}
@@ -924,7 +924,7 @@ export function AppointmentsOverviewTab({
                     is already registered to{' '}
                     <strong>{walkInDuplicateCheck.exactMobileMatch.name}</strong>.
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-2.5 pt-1 sm:pt-2">
                     <button
                       type="button"
                       onClick={() => {
@@ -932,7 +932,7 @@ export function AppointmentsOverviewTab({
                         setWalkInConfirmModalOpen(false);
                         commitWalkIn('existing', matched);
                       }}
-                      className="flex-1 inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 sm:py-3 rounded-xl cursor-pointer"
                     >
                       <UserCheck className="w-4 h-4" aria-hidden="true" />
                       <span>
@@ -942,7 +942,7 @@ export function AppointmentsOverviewTab({
                     <button
                       type="button"
                       onClick={() => setWalkInConfirmModalOpen(false)}
-                      className="px-4 py-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer"
+                      className="px-4 py-2.5 sm:py-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer"
                     >
                       Edit Mobile Number
                     </button>
@@ -950,23 +950,23 @@ export function AppointmentsOverviewTab({
                 </>
               ) : (
                 <>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-xs sm:text-sm text-slate-600">
                     You entered <strong>{walkInName.trim()}</strong> (
                     <span className="tabular-nums">{formatMobileDisplay(walkInMobile)}</span>).
                     Confirm if this walk-in matches an existing record:
                   </p>
 
-                  <div className="space-y-2.5">
+                  <div className="space-y-2 sm:space-y-2.5">
                     {walkInDuplicateCheck.nameCandidates.slice(0, 3).map((candidate) => {
                       const lv = getPatientLastVisit(candidate);
                       return (
                         <div
                           key={candidate.id}
-                          className="rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                          className="rounded-xl border border-slate-200 p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3"
                         >
                           <div>
-                            <p className="text-sm font-bold text-[#0F172A]">{candidate.name}</p>
-                            <p className="text-xs text-slate-600 tabular-nums mt-0.5">
+                            <p className="text-xs sm:text-sm font-bold text-[#0F172A]">{candidate.name}</p>
+                            <p className="text-[11px] sm:text-xs text-slate-600 tabular-nums mt-0.5">
                               {formatMobileDisplay(candidate.mobile)} &bull; Last Visit:{' '}
                               {lv ? formatIsoDateReadable(lv.visitDateIso) : 'No prior visits'}
                             </p>
@@ -977,7 +977,7 @@ export function AppointmentsOverviewTab({
                               setWalkInConfirmModalOpen(false);
                               commitWalkIn('existing', candidate);
                             }}
-                            className="inline-flex items-center justify-center gap-1.5 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl cursor-pointer whitespace-nowrap"
+                            className="inline-flex items-center justify-center gap-1.5 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl cursor-pointer whitespace-nowrap"
                           >
                             <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Yes, Use This Existing Patient</span>
@@ -987,11 +987,11 @@ export function AppointmentsOverviewTab({
                     })}
                   </div>
 
-                  <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row justify-end gap-2.5">
+                  <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row justify-end gap-2 sm:gap-2.5">
                     <button
                       type="button"
                       onClick={() => setWalkInConfirmModalOpen(false)}
-                      className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
+                      className="px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
                     >
                       Go Back
                     </button>
@@ -1002,7 +1002,7 @@ export function AppointmentsOverviewTab({
                         setWalkInConfirmModalOpen(false);
                         commitWalkIn('walkin');
                       }}
-                      className="px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer"
+                      className="px-4 py-2 sm:py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer"
                     >
                       No, Continue as New Patient
                     </button>

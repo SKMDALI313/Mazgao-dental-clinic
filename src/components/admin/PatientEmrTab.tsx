@@ -171,14 +171,14 @@ export function PatientEmrTab({
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
       {/* Left Patient Directory Selector */}
-      <aside className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white overflow-hidden">
-        <div className="p-4 border-b border-slate-200 bg-slate-50/60">
-          <h2 className="text-sm font-bold text-[#0F172A]">Patient Directory</h2>
-          <div className="mt-2.5 relative">
+      <aside className="lg:col-span-4 rounded-xl sm:rounded-2xl border border-slate-200 bg-white overflow-hidden">
+        <div className="p-3 sm:p-4 border-b border-slate-200 bg-slate-50/60">
+          <h2 className="text-xs sm:text-sm font-bold text-[#0F172A]">Patient Directory</h2>
+          <div className="mt-2 relative">
             <Search
-              className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+              className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
               aria-hidden="true"
             />
             <input
@@ -186,14 +186,14 @@ export function PatientEmrTab({
               placeholder="Search name or 10-digit mobile..."
               value={directorySearch}
               onChange={(e) => setDirectorySearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+              className="w-full pl-8 sm:pl-9 pr-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
             />
           </div>
         </div>
 
-        <div className="divide-y divide-slate-100 max-h-[280px] lg:max-h-[680px] overflow-y-auto">
+        <div className="divide-y divide-slate-100 max-h-[200px] lg:max-h-[680px] overflow-y-auto">
           {filteredPatients.length === 0 ? (
-            <p className="p-5 text-xs text-slate-500 text-center">No matching patient found.</p>
+            <p className="p-4 text-xs text-slate-500 text-center">No matching patient found.</p>
           ) : (
             filteredPatients.map((patient) => {
               const isSelected = activePatient?.id === patient.id;
@@ -204,19 +204,19 @@ export function PatientEmrTab({
                   key={patient.id}
                   type="button"
                   onClick={() => onSelectPatient(patient.id)}
-                  className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                  className={`w-full text-left px-3 py-2.5 sm:px-4 sm:py-3.5 transition-colors cursor-pointer flex items-center justify-between gap-2.5 sm:gap-3 ${
                     isSelected ? 'bg-[#F0FDFA]' : 'bg-white hover:bg-slate-50'
                   }`}
                 >
                   <div className="min-w-0">
                     <p
-                      className={`text-sm font-semibold truncate ${
+                      className={`text-xs sm:text-sm font-semibold truncate ${
                         isSelected ? 'text-[#0F766E]' : 'text-[#0F172A]'
                       }`}
                     >
                       {patient.name}
                     </p>
-                    <p className="text-xs text-slate-500 tabular-nums mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-slate-500 tabular-nums mt-0.5">
                       +91 {patient.mobile} · {patient.visits.length}{' '}
                       {patient.visits.length === 1 ? 'visit' : 'visits'}
                     </p>
@@ -232,23 +232,23 @@ export function PatientEmrTab({
       </aside>
 
       {/* Right Clinical Profile & Sub-Tabbed Workspace */}
-      <div className="lg:col-span-8 space-y-6">
+      <div className="lg:col-span-8 space-y-4 sm:space-y-6">
         {!activePatient ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
+          <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 text-center">
             <p className="text-sm font-semibold text-[#0F172A]">No patient selected</p>
           </div>
         ) : (
           <>
             {/* Compact Patient Header Card */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-start gap-3.5">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#F0FDFA] border border-teal-200 text-[#0D9488] shrink-0">
-                    <User className="w-5 h-5" aria-hidden="true" />
+            <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-[#F0FDFA] border border-teal-200 text-[#0D9488] shrink-0">
+                    <User className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                   </span>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl font-bold text-[#0F172A]">{activePatient.name}</h2>
+                      <h2 className="text-base sm:text-xl font-bold text-[#0F172A]">{activePatient.name}</h2>
                       {(activePatient.age || activePatient.gender) && (
                         <span className="text-xs font-medium text-slate-500">
                           {[
@@ -313,14 +313,14 @@ export function PatientEmrTab({
               <div
                 role="tablist"
                 aria-label="Patient clinical sections"
-                className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 overflow-x-auto"
+                className="mt-3.5 pt-3 sm:mt-5 sm:pt-4 border-t border-slate-100 flex items-center gap-1.5 sm:gap-2 overflow-x-auto"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={subTab === 'history'}
                   onClick={() => setSubTab('history')}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     subTab === 'history'
                       ? 'bg-[#0F172A] text-white'
                       : 'bg-slate-100 text-slate-600 hover:text-[#0F172A]'
@@ -335,7 +335,7 @@ export function PatientEmrTab({
                   role="tab"
                   aria-selected={subTab === 'log-visit'}
                   onClick={() => setSubTab('log-visit')}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     subTab === 'log-visit'
                       ? 'bg-[#0D9488] text-white'
                       : 'bg-[#F0FDFA] text-[#0F766E] border border-teal-200 hover:bg-teal-100/70'
@@ -350,7 +350,7 @@ export function PatientEmrTab({
                   role="tab"
                   aria-selected={subTab === 'bills'}
                   onClick={() => setSubTab('bills')}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     subTab === 'bills'
                       ? 'bg-[#0F172A] text-white'
                       : 'bg-slate-100 text-slate-600 hover:text-[#0F172A]'
@@ -365,7 +365,7 @@ export function PatientEmrTab({
             {savedNotice && (
               <div
                 role="status"
-                className="rounded-xl bg-[#F0FDFA] border border-teal-200 px-4 py-3 text-xs sm:text-sm font-semibold text-[#0F766E]"
+                className="rounded-xl bg-[#F0FDFA] border border-teal-200 px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-semibold text-[#0F766E]"
               >
                 {savedNotice}
               </div>
@@ -373,9 +373,9 @@ export function PatientEmrTab({
 
             {/* Sub-Tab 1: Visit History (Default — Spacious Chronological Section Cards) */}
             {subTab === 'history' && (
-              <div className="space-y-5">
+              <div className="space-y-3.5 sm:space-y-5">
                 {sortedVisits.length === 0 ? (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center space-y-3">
+                  <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 text-center space-y-3">
                     <p className="text-sm font-semibold text-[#0F172A]">
                       No clinical visits logged yet for {activePatient.name}
                     </p>
@@ -385,7 +385,7 @@ export function PatientEmrTab({
                     <button
                       type="button"
                       onClick={() => setSubTab('log-visit')}
-                      className="inline-flex items-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold px-4 py-2.5 rounded-xl cursor-pointer"
+                      className="inline-flex items-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold px-4 py-2 rounded-xl cursor-pointer"
                     >
                       <FilePlus2 className="w-4 h-4" aria-hidden="true" />
                       <span>+ Log First Visit</span>
@@ -402,30 +402,30 @@ export function PatientEmrTab({
                         aria-label={`Visit ${visit.visitNumber} on ${formatIsoDateReadable(
                           visit.visitDateIso
                         )}`}
-                        className="rounded-2xl border border-slate-200 bg-white overflow-hidden"
+                        className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white overflow-hidden"
                       >
                         {/* Bold, High-Contrast Date & Visit Number Top Bar */}
-                        <div className="bg-[#0F172A] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex items-center gap-2.5">
+                        <div className="bg-[#0F172A] text-white px-3.5 py-2.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                          <div className="flex items-center gap-2">
                             <Calendar
-                              className="w-4 h-4 text-[#2DD4BF] shrink-0"
+                              className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2DD4BF] shrink-0"
                               aria-hidden="true"
                             />
-                            <span className="text-sm sm:text-base font-bold tabular-nums">
+                            <span className="text-xs sm:text-base font-bold tabular-nums">
                               {formatIsoDateReadable(visit.visitDateIso)} &bull; Visit #
                               {visit.visitNumber}
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-3">
-                            <span className="text-xs font-medium text-slate-300 tabular-nums">
+                          <div className="flex items-center gap-2.5 sm:gap-3">
+                            <span className="text-[11px] sm:text-xs font-medium text-slate-300 tabular-nums">
                               {visit.visitTime}
                             </span>
                             {!isLatestTwo && (
                               <button
                                 type="button"
                                 onClick={() => toggleOlderVisit(visit.id)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] sm:text-xs font-semibold text-white cursor-pointer"
                               >
                                 <span>{isExpanded ? 'Collapse' : 'Expand'}</span>
                                 {isExpanded ? (
@@ -439,23 +439,23 @@ export function PatientEmrTab({
                         </div>
 
                         {isExpanded && (
-                          <div className="p-6 space-y-5">
+                          <div className="p-3.5 sm:p-6 space-y-3 sm:space-y-5">
                             {/* Clean 2-Column Grid: Problem Left / Solution Right */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                              <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4">
-                                <p className="text-xs font-semibold text-slate-500">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
+                              <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 sm:p-4">
+                                <p className="text-[11px] sm:text-xs font-semibold text-slate-500">
                                   Problem / Chief Complaint
                                 </p>
-                                <p className="mt-1.5 text-sm font-medium text-[#0F172A] leading-relaxed">
+                                <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm font-medium text-[#0F172A] leading-relaxed">
                                   {visit.problem}
                                 </p>
                               </div>
 
-                              <div className="rounded-xl border border-teal-200/80 bg-[#F0FDFA]/65 p-4">
-                                <p className="text-xs font-semibold text-[#0F766E]">
+                              <div className="rounded-xl border border-teal-200/80 bg-[#F0FDFA]/65 p-3 sm:p-4">
+                                <p className="text-[11px] sm:text-xs font-semibold text-[#0F766E]">
                                   Solution / Treatment Given
                                 </p>
-                                <p className="mt-1.5 text-sm font-semibold text-[#0F172A] leading-relaxed">
+                                <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm font-semibold text-[#0F172A] leading-relaxed">
                                   {visit.solution}
                                 </p>
                               </div>
@@ -503,25 +503,25 @@ export function PatientEmrTab({
             {subTab === 'log-visit' && (
               <form
                 onSubmit={handleSaveVisit}
-                className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5"
+                className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 space-y-3.5 sm:space-y-5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-slate-100">
                   <div>
-                    <h3 className="text-base font-bold text-[#0F172A]">
+                    <h3 className="text-sm sm:text-base font-bold text-[#0F172A]">
                       Log New Visit for {activePatient.name}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                    <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">
                       Automatically captures current date ({formatIsoDateReadable(mumbaiNow.todayIso)}
                       ) &amp; IST time
                     </p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                   <div>
                     <label
                       htmlFor="emr-problem"
-                      className="block text-sm font-medium text-[#0F172A] mb-1.5"
+                      className="block text-xs sm:text-sm font-medium text-[#0F172A] mb-1 sm:mb-1.5"
                     >
                       Problem / Chief Complaint
                     </label>
@@ -535,14 +535,14 @@ export function PatientEmrTab({
                         setProblem(e.target.value);
                         if (formError) setFormError('');
                       }}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                      className="w-full px-3 py-2 sm:px-4 sm:py-3 rounded-xl border border-slate-200 text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="emr-solution"
-                      className="block text-sm font-medium text-[#0F172A] mb-1.5"
+                      className="block text-xs sm:text-sm font-medium text-[#0F172A] mb-1 sm:mb-1.5"
                     >
                       Solution / Treatment Given
                     </label>
@@ -556,7 +556,7 @@ export function PatientEmrTab({
                         setSolution(e.target.value);
                         if (formError) setFormError('');
                       }}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                      className="w-full px-3 py-2 sm:px-4 sm:py-3 rounded-xl border border-slate-200 text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                     />
                   </div>
                 </div>
@@ -564,7 +564,7 @@ export function PatientEmrTab({
                 <div>
                   <label
                     htmlFor="emr-notes"
-                    className="block text-sm font-medium text-[#0F172A] mb-1.5"
+                    className="block text-xs sm:text-sm font-medium text-[#0F172A] mb-1 sm:mb-1.5"
                   >
                     Medicines / Post-Care Advice (Optional)
                   </label>
@@ -574,15 +574,15 @@ export function PatientEmrTab({
                     placeholder="e.g., Warm saline rinses twice daily; avoid hard biting for 48 hrs"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                    className="w-full px-3 py-2 sm:px-4 sm:py-3 rounded-xl border border-slate-200 text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                   <div>
                     <label
                       htmlFor="emr-followup"
-                      className="block text-sm font-medium text-[#0F172A] mb-1.5"
+                      className="block text-xs sm:text-sm font-medium text-[#0F172A] mb-1 sm:mb-1.5"
                     >
                       Next Follow-Up Date (Optional)
                     </label>
@@ -592,14 +592,14 @@ export function PatientEmrTab({
                       min={mumbaiNow.todayIso}
                       value={nextFollowUpIso}
                       onChange={(e) => setNextFollowUpIso(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#0F172A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                      className="w-full px-3 py-2 sm:px-4 sm:py-3 rounded-xl border border-slate-200 text-xs sm:text-sm text-[#0F172A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="emr-bill-status"
-                      className="block text-sm font-medium text-[#0F172A] mb-1.5"
+                      className="block text-xs sm:text-sm font-medium text-[#0F172A] mb-1 sm:mb-1.5"
                     >
                       Bill Status
                     </label>
@@ -607,7 +607,7 @@ export function PatientEmrTab({
                       id="emr-bill-status"
                       value={billStatus}
                       onChange={(e) => setBillStatus(e.target.value as BillStatus)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
+                      className="w-full px-3 py-2 sm:px-4 sm:py-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                     >
                       <option value="Pending">Pending</option>
                       <option value="Paid">Paid</option>
@@ -622,17 +622,17 @@ export function PatientEmrTab({
                   </p>
                 )}
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 pt-1 sm:pt-2">
                   <button
                     type="button"
                     onClick={() => setSubTab('history')}
-                    className="px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 sm:py-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors cursor-pointer"
+                    className="bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl transition-colors cursor-pointer"
                   >
                     Save Visit Record
                   </button>
@@ -642,13 +642,13 @@ export function PatientEmrTab({
 
             {/* Sub-Tab 3: Bills & Receipts for This Patient */}
             {subTab === 'bills' && (
-              <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white overflow-hidden">
+                <div className="p-3.5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                   <div>
-                    <h3 className="text-base font-bold text-[#0F172A]">
+                    <h3 className="text-sm sm:text-base font-bold text-[#0F172A]">
                       Invoices for {activePatient.name}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                       Send itemized ₹ receipts directly on WhatsApp or create a new invoice.
                     </p>
                   </div>
@@ -656,7 +656,7 @@ export function PatientEmrTab({
                   <button
                     type="button"
                     onClick={() => onCreateBillForPatient(activePatient.id)}
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold px-4 py-2.5 rounded-xl cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl cursor-pointer whitespace-nowrap self-start sm:self-auto"
                   >
                     <IndianRupee className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>+ New Bill for Patient</span>
@@ -664,7 +664,7 @@ export function PatientEmrTab({
                 </div>
 
                 {patientInvoices.length === 0 ? (
-                  <div className="p-8 text-center">
+                  <div className="p-6 sm:p-8 text-center">
                     <p className="text-sm font-semibold text-[#0F172A]">
                       No invoices recorded yet
                     </p>
@@ -683,18 +683,18 @@ export function PatientEmrTab({
                       return (
                         <div
                           key={inv.id}
-                          className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4"
                         >
                           <div className="space-y-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-sm font-bold text-[#0F172A] tabular-nums">
+                            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                              <span className="text-xs sm:text-sm font-bold text-[#0F172A] tabular-nums">
                                 {inv.invoiceNumber}
                               </span>
-                              <span className="text-xs text-slate-500 tabular-nums">
+                              <span className="text-[11px] sm:text-xs text-slate-500 tabular-nums">
                                 {formatIsoDateReadable(inv.dateIso)}
                               </span>
                               <span
-                                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
+                                className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-semibold border ${
                                   inv.paymentStatus === 'Paid'
                                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                                     : 'bg-amber-50 text-amber-800 border-amber-200'
@@ -703,20 +703,20 @@ export function PatientEmrTab({
                                 {inv.paymentStatus} · {inv.paymentMode}
                               </span>
                             </div>
-                            <p className="text-xs text-slate-600">
+                            <p className="text-[11px] sm:text-xs text-slate-600">
                               {inv.items.map((i) => `${i.name} (${formatINR(i.amount)})`).join(' · ')}
                             </p>
                           </div>
 
                           <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                            <span className="text-base font-bold text-[#0F172A] tabular-nums">
+                            <span className="text-sm sm:text-base font-bold text-[#0F172A] tabular-nums">
                               {formatINR(inv.total)}
                             </span>
                             <a
                               href={waHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap"
                             >
                               <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span>Send on WhatsApp</span>

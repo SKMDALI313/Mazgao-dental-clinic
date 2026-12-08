@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BookingSection } from './components/BookingSection';
 import { HeroSection } from './components/HeroSection';
+import { BeforeAfterSection } from './components/BeforeAfterSection';
 import { LocationFooter } from './components/LocationFooter';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { Navbar } from './components/Navbar';
@@ -403,6 +404,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#0F172A] flex flex-col overflow-x-hidden">
+      <div className="bg-[#0F172A] text-slate-200 text-center text-[11px] sm:text-xs font-medium py-1.5 px-3 border-b border-slate-800">
+        Designed &amp; Built by{' '}
+        <span className="font-bold text-[#2DD4BF]">~ Mohammad Ali</span>
+        <span className="hidden sm:inline text-slate-400"> · Healthcare Web &amp; EMR Showcase</span>
+      </div>
       <Navbar
         onOpenAdmin={handleOpenAdmin}
         onOpenPatientPortal={() => handleOpenPatientPortal(null)}
@@ -410,6 +416,7 @@ export default function App() {
       <main className="flex-1">
         <HeroSection clinicStatusOverride={db.clinicStatusOverride} />
         <TreatmentsGrid onSelectTreatment={handleSelectTreatment} />
+        <BeforeAfterSection onSelectTreatment={handleSelectTreatment} />
         <WhyChooseUs />
         <BookingSection
           preselectedTreatment={selectedTreatment}

@@ -4,7 +4,7 @@ import {
   CalendarCheck,
   Check,
   Clock,
-  IndianRupee,
+  DollarSign,
   MessageCircle,
   Plus,
   Search,
@@ -27,7 +27,7 @@ import {
   buildPatientWhatsAppUrl,
   buildWhatsAppConfirmText,
   findSimilarPatients,
-  formatINR,
+  formatCurrency,
   formatMobileDisplay,
   getPatientDaysSinceLastVisit,
   getPatientLastVisit,
@@ -348,10 +348,10 @@ export function AppointmentsOverviewTab({
         <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-[#F0FDFA] p-3 sm:p-5">
           <div className="flex items-center justify-between gap-1.5">
             <p className="text-[11px] sm:text-xs font-semibold text-[#0F766E] leading-tight">Collected</p>
-            <IndianRupee className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
+            <DollarSign className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
           </div>
           <p className="mt-1.5 sm:mt-2.5 text-lg sm:text-3xl font-bold text-[#0F172A] tabular-nums">
-            {formatINR(kpis.revenueTotal)}
+            {formatCurrency(kpis.revenueTotal)}
           </p>
           <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-[#0F766E]">Paid invoices</p>
         </div>

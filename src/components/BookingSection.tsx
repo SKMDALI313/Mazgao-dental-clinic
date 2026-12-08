@@ -20,6 +20,7 @@ import {
   getNextValidClinicDate,
 } from '../data/clinicData';
 import { DatePickerField } from './DatePickerField';
+import { formatMobileDisplay } from '../data/clinicStore';
 
 interface BookingSectionProps {
   preselectedTreatment: string;
@@ -50,7 +51,7 @@ const VISIT_STEPS = [
   {
     step: '03',
     title: 'Arrive 10 minutes early',
-    detail: 'Visit us at Mazagaon Mansion, Dr. Mascarenhas Road, Mazgaon.',
+    detail: 'Visit us at 123 Wellness Plaza, Central Avenue.',
   },
 ];
 
@@ -138,7 +139,7 @@ export function BookingSection({
     }
 
     if (!/^\d{10}$/.test(mobile)) {
-      nextErrors.mobile = 'Please enter a valid 10-digit Indian mobile number.';
+      nextErrors.mobile = 'Please enter a valid 10-digit phone number.';
     }
 
     const dow = getDayOfWeekFromIso(preferredDate);
@@ -177,27 +178,27 @@ export function BookingSection({
 
   const whatsappBookingHref = confirmation
     ? buildWhatsAppUrl(
-        `Hello Care Dental Clinic, I would like to book an appointment:\n• Name: ${confirmation.fullName}\n• Mobile: +91 ${confirmation.mobile}\n• Treatment: ${confirmation.treatment}\n• Date: ${formatIsoDateReadable(confirmation.dateIso)}\n• Time Slot: ${confirmation.timeSlot}`
+        `Hello Care Dental Clinic, I would like to book an appointment:\n• Name: ${confirmation.fullName}\n• Phone: ${formatMobileDisplay(confirmation.mobile)}\n• Treatment: ${confirmation.treatment}\n• Date: ${formatIsoDateReadable(confirmation.dateIso)}\n• Time Slot: ${confirmation.timeSlot}`
       )
     : '#';
 
   return (
-    <section id="timings-location" className="py-8 sm:py-20 bg-white">
+    <section id="timings-location" className="py-5 sm:py-16 lg:py-20 bg-white">
       <div id="book-appointment" className="max-w-6xl mx-auto px-3 sm:px-6">
         <div className="max-w-2xl">
-          <p className="text-xs sm:text-sm font-semibold text-[#0D9488]">Timings &amp; Appointments</p>
-          <h2 className="mt-1 sm:mt-2 text-xl sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
+          <p className="text-[11px] sm:text-sm font-semibold text-[#0D9488]">Timings &amp; Appointments</p>
+          <h2 className="mt-0.5 sm:mt-2 text-lg sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
             Plan Your Visit in Under a Minute
           </h2>
-          <p className="mt-1.5 sm:mt-3 text-[13px] sm:text-base text-slate-600 leading-relaxed">
+          <p className="mt-1 sm:mt-3 text-xs sm:text-base text-slate-600 leading-relaxed">
             Check our clinic hours, choose a convenient time slot, and confirm directly with our
             front desk on WhatsApp.
           </p>
         </div>
 
-        <div className="mt-5 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-start">
-          {/* Left Column: Clinic Hours Table & Step-by-Step Visit Instructions */}
-          <div className="lg:col-span-5 space-y-4 sm:space-y-6">
+        <div className="mt-3.5 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-start">
+          {/* Left Column on Desktop / Second on Mobile: Clinic Hours Table & Steps */}
+          <div className="order-2 lg:order-1 lg:col-span-5 space-y-3 sm:space-y-6">
             {/* Clinic Hours Card */}
             <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white overflow-hidden">
               <div className="bg-[#F0FDFA] border-b border-teal-100 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between gap-3">
@@ -205,7 +206,7 @@ export function BookingSection({
                   <Clock className="w-4 h-4 text-[#0D9488] shrink-0" aria-hidden="true" />
                   <h3 className="text-sm sm:text-base font-semibold text-[#0F172A]">Clinic Hours</h3>
                 </div>
-                <span className="text-[11px] sm:text-xs font-medium text-[#0F766E]">Mazgaon, Mumbai</span>
+                <span className="text-[11px] sm:text-xs font-medium text-[#0F766E]">Demo City</span>
               </div>
 
               <div className="divide-y divide-slate-100">
@@ -267,9 +268,9 @@ export function BookingSection({
             </div>
           </div>
 
-          {/* Right Column: Interactive Booking Form / Instant Confirmation */}
-          <div className="lg:col-span-7">
-            <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-4 sm:p-8">
+          {/* Right Column on Desktop / First on Mobile: Interactive Booking Form */}
+          <div className="order-1 lg:order-2 lg:col-span-7">
+            <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-8">
               {confirmation ? (
                 <div aria-live="polite" className="space-y-4 sm:space-y-6">
                   <div className="rounded-xl sm:rounded-2xl bg-[#F0FDFA] border border-teal-200 p-4 sm:p-6">
@@ -301,7 +302,7 @@ export function BookingSection({
                       <div>
                         <dt className="text-xs font-medium text-slate-500">Mobile Number</dt>
                         <dd className="font-semibold text-[#0F172A] mt-0.5 tabular-nums">
-                          +91 {confirmation.mobile}
+                          {formatMobileDisplay(confirmation.mobile)}
                         </dd>
                       </div>
                       <div>
@@ -380,7 +381,7 @@ export function BookingSection({
                         type="text"
                         required
                         autoComplete="name"
-                        placeholder="e.g., Rohan Kulkarni"
+                        placeholder="e.g., Daniel Carter"
                         value={fullName}
                         onChange={(e) => {
                           setFullName(e.target.value);
@@ -413,7 +414,7 @@ export function BookingSection({
                         }`}
                       >
                         <span className="px-3 py-2 sm:px-3.5 sm:py-3 bg-slate-50 border-r border-slate-200 text-[13px] sm:text-sm font-medium text-slate-600 tabular-nums select-none">
-                          +91
+                          +1
                         </span>
                         <input
                           id="booking-mobile"
@@ -423,7 +424,7 @@ export function BookingSection({
                           maxLength={10}
                           required
                           autoComplete="tel-national"
-                          placeholder="98200 12345"
+                          placeholder="555 234 5678"
                           value={mobile}
                           onChange={(e) => handleMobileInput(e.target.value)}
                           className="w-full px-3 py-2 sm:px-3.5 sm:py-3 text-[13px] sm:text-sm text-[#0F172A] placeholder:text-slate-400 tabular-nums focus:outline-none"
@@ -450,7 +451,7 @@ export function BookingSection({
                         id="booking-email"
                         type="email"
                         autoComplete="email"
-                        placeholder="e.g., rohan@example.com"
+                        placeholder="e.g., daniel@example.com"
                         value={email}
                         onChange={(e) => {
                           setEmail(e.target.value);

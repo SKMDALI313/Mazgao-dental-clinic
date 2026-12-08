@@ -349,7 +349,7 @@ export function PatientPickerWithSafeguards({
                 ref={walkInNameRef}
                 id="new-patient-name"
                 type="text"
-                placeholder="e.g., Zoya Ansari"
+                placeholder="e.g., Sophia Miller"
                 value={walkInName}
                 onChange={(e) => onWalkInNameChange(e.target.value)}
                 className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
@@ -365,7 +365,7 @@ export function PatientPickerWithSafeguards({
               </label>
               <div className="flex items-center rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#0D9488]">
                 <span className="px-2.5 py-2 sm:px-3 sm:py-2.5 bg-slate-50 border-r border-slate-200 text-xs sm:text-sm font-medium text-slate-600 tabular-nums">
-                  +91
+                  +1
                 </span>
                 <input
                   ref={walkInMobileRef}
@@ -373,7 +373,7 @@ export function PatientPickerWithSafeguards({
                   type="tel"
                   inputMode="numeric"
                   maxLength={10}
-                  placeholder="9820012345"
+                  placeholder="5552345678"
                   value={walkInMobile}
                   onChange={(e) =>
                     onWalkInMobileChange(e.target.value.replace(/\D/g, '').slice(0, 10))

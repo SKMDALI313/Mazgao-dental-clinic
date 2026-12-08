@@ -20,7 +20,8 @@ import {
   type AppointmentStatus,
   type InvoiceRecord,
   type PatientRecord,
-  formatINR,
+  formatCurrency,
+  formatMobileDisplay,
   getPatientSortedVisits,
   normalizeMobile,
 } from '../data/clinicStore';
@@ -237,7 +238,7 @@ export function PatientPortalModal({
                     id="portal-identifier"
                     type="text"
                     required
-                    placeholder="e.g., 9867455678 or neha.patwardhan@example.com"
+                    placeholder="e.g., 5553895678 or emily.brooks@example.com"
                     value={identifier}
                     onChange={(e) => {
                       setIdentifier(e.target.value);
@@ -299,7 +300,7 @@ export function PatientPortalModal({
                     >
                       <p className="text-xs font-semibold text-[#0F172A] truncate">{sample.name}</p>
                       <p className="text-[11px] text-slate-500 tabular-nums mt-0.5">
-                        +91 {sample.mobile}
+                        {formatMobileDisplay(sample.mobile)}
                       </p>
                     </button>
                   ))}
@@ -317,7 +318,7 @@ export function PatientPortalModal({
                   <div>
                     <p className="text-sm font-bold text-[#0F172A]">{activePatient.name}</p>
                     <p className="text-[11px] sm:text-xs text-slate-600 tabular-nums">
-                      +91 {activePatient.mobile}
+                      {formatMobileDisplay(activePatient.mobile)}
                       {activePatient.email ? ` · ${activePatient.email}` : ''}
                     </p>
                   </div>
@@ -357,7 +358,7 @@ export function PatientPortalModal({
                   <div className="space-y-2.5 sm:space-y-3">
                     {patientAppointments.map((appt) => {
                       const rescheduleHref = buildWhatsAppUrl(
-                        `Hello Care Dental Clinic, I am ${activePatient.name} (+91 ${activePatient.mobile}). I'd like to inquire or reschedule my appointment for ${appt.treatment} on ${formatIsoDateReadable(appt.dateIso)} at ${appt.timeSlot}.`
+                        `Hello Care Dental Clinic, I am ${activePatient.name} (${formatMobileDisplay(activePatient.mobile)}). I'd like to inquire or reschedule my appointment for ${appt.treatment} on ${formatIsoDateReadable(appt.dateIso)} at ${appt.timeSlot}.`
                       );
 
                       return (
@@ -500,7 +501,7 @@ export function PatientPortalModal({
 
                         <div className="flex items-center justify-between sm:justify-end gap-3">
                           <span className="text-sm sm:text-base font-bold text-[#0F172A] tabular-nums">
-                            {formatINR(inv.total)}
+                            {formatCurrency(inv.total)}
                           </span>
                           <button
                             type="button"
@@ -547,7 +548,7 @@ export function PatientPortalModal({
                 <span>
                   Patient: <strong>{receiptInvoice.patientName}</strong>
                 </span>
-                <span className="tabular-nums">+91 {receiptInvoice.mobile}</span>
+                <span className="tabular-nums">{formatMobileDisplay(receiptInvoice.mobile)}</span>
               </div>
 
               <div className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm">
@@ -555,7 +556,7 @@ export function PatientPortalModal({
                   <div key={item.id} className="flex justify-between">
                     <span className="text-slate-700">{item.name}</span>
                     <span className="font-medium text-[#0F172A] tabular-nums">
-                      {formatINR(item.amount)}
+                      {formatCurrency(item.amount)}
                     </span>
                   </div>
                 ))}
@@ -565,14 +566,14 @@ export function PatientPortalModal({
                 {receiptInvoice.discount > 0 && (
                   <div className="flex justify-between text-xs text-slate-600">
                     <span>Discount</span>
-                    <span>-{formatINR(receiptInvoice.discount)}</span>
+                    <span>-{formatCurrency(receiptInvoice.discount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between font-bold text-[#0F172A]">
                   <span>
                     Total {receiptInvoice.paymentStatus} ({receiptInvoice.paymentMode})
                   </span>
-                  <span className="text-[#0D9488]">{formatINR(receiptInvoice.total)}</span>
+                  <span className="text-[#0D9488]">{formatCurrency(receiptInvoice.total)}</span>
                 </div>
               </div>
             </div>

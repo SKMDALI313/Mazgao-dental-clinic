@@ -4,8 +4,8 @@ import {
   BarChart3,
   BellRing,
   CalendarDays,
+  DollarSign,
   FileText,
-  IndianRupee,
   Lock,
 } from 'lucide-react';
 import { getClinicStatus } from '../../data/clinicData';
@@ -106,7 +106,7 @@ const NAV_TABS: Array<{
     key: 'billing',
     label: 'Billing & WhatsApp Invoices',
     shortLabel: 'Billing',
-    icon: IndianRupee,
+    icon: DollarSign,
   },
   {
     key: 'analytics',
@@ -205,6 +205,12 @@ export function AdminDashboard({
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Lock Admin Session</span>
           </button>
+
+          <div className="pt-2 border-t border-slate-800/80 text-center">
+            <span className="inline-block text-[11px] font-semibold text-[#2DD4BF]">
+              Crafted by ~ Mohammad Ali
+            </span>
+          </div>
         </div>
       </aside>
 
@@ -225,7 +231,7 @@ export function AdminDashboard({
 
               <div className="min-w-0">
                 <p className="text-xs text-slate-500 hidden sm:block">
-                  Care Dental Clinic &bull; Mazgaon
+                  Care Dental Clinic &bull; Central District
                 </p>
                 <h1 className="text-[13px] sm:text-lg font-bold text-[#0F172A] truncate">
                   {currentTabMeta.label}
@@ -317,7 +323,7 @@ export function AdminDashboard({
               Mode:{' '}
               <strong className="text-[#0F172A]">
                 {clinicStatusOverride === 'auto'
-                  ? 'Auto IST'
+                  ? 'Auto Hours'
                   : clinicStatusOverride === 'open'
                   ? 'Override: Open'
                   : 'Override: Closed'}

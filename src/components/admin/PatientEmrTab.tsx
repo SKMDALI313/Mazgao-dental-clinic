@@ -3,9 +3,9 @@ import {
   Calendar,
   ChevronDown,
   ChevronUp,
+  DollarSign,
   FilePlus2,
   FileText,
-  IndianRupee,
   MessageCircle,
   Phone,
   Receipt,
@@ -19,7 +19,8 @@ import {
   type PatientRecord,
   buildPatientWhatsAppUrl,
   buildWhatsAppInvoiceText,
-  formatINR,
+  formatCurrency,
+  formatMobileDisplay,
   getPatientDaysSinceLastVisit,
   getPatientSortedVisits,
 } from '../../data/clinicStore';
@@ -144,7 +145,7 @@ export function PatientEmrTab({
     setNextFollowUpIso('');
     setBillStatus('Pending');
     setSubTab('history');
-    setSavedNotice('New clinical visit logged with current Mumbai date & time.');
+    setSavedNotice('New clinical visit logged with current date & time.');
     window.setTimeout(() => setSavedNotice(''), 4500);
   }
 
@@ -217,7 +218,7 @@ export function PatientEmrTab({
                       {patient.name}
                     </p>
                     <p className="text-[11px] sm:text-xs text-slate-500 tabular-nums mt-0.5">
-                      +91 {patient.mobile} · {patient.visits.length}{' '}
+                      {formatMobileDisplay(patient.mobile)} · {patient.visits.length}{' '}
                       {patient.visits.length === 1 ? 'visit' : 'visits'}
                     </p>
                   </div>
@@ -263,7 +264,7 @@ export function PatientEmrTab({
 
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-slate-600">
                       <span className="tabular-nums font-medium text-[#0F172A]">
-                        +91 {activePatient.mobile}
+                        {formatMobileDisplay(activePatient.mobile)}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">
@@ -287,7 +288,7 @@ export function PatientEmrTab({
                 {/* 1-Click Call & WhatsApp */}
                 <div className="flex items-center gap-2 shrink-0">
                   <a
-                    href={`tel:+91${activePatient.mobile}`}
+                    href={`tel:+1${activePatient.mobile}`}
                     className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0F172A] transition-colors whitespace-nowrap min-h-[38px]"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#0D9488]" aria-hidden="true" />
@@ -297,7 +298,7 @@ export function PatientEmrTab({
                   <a
                     href={buildPatientWhatsAppUrl(
                       activePatient.mobile,
-                      `Hello ${activePatient.name}, this is Care Dental Clinic, Mazgaon.`
+                      `Hello ${activePatient.name}, this is Care Dental Clinic.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -512,7 +513,7 @@ export function PatientEmrTab({
                     </h3>
                     <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">
                       Automatically captures current date ({formatIsoDateReadable(mumbaiNow.todayIso)}
-                      ) &amp; IST time
+                      ) &amp; clinic time
                     </p>
                   </div>
                 </div>
@@ -649,7 +650,7 @@ export function PatientEmrTab({
                       Invoices for {activePatient.name}
                     </h3>
                     <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                      Send itemized ₹ receipts directly on WhatsApp or create a new invoice.
+                      Send itemized $ receipts directly on WhatsApp or create a new invoice.
                     </p>
                   </div>
 
@@ -658,7 +659,7 @@ export function PatientEmrTab({
                     onClick={() => onCreateBillForPatient(activePatient.id)}
                     className="inline-flex items-center justify-center gap-1.5 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl cursor-pointer whitespace-nowrap self-start sm:self-auto"
                   >
-                    <IndianRupee className="w-3.5 h-3.5" aria-hidden="true" />
+                    <DollarSign className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>+ New Bill for Patient</span>
                   </button>
                 </div>
@@ -669,7 +670,7 @@ export function PatientEmrTab({
                       No invoices recorded yet
                     </p>
                     <p className="text-xs text-slate-500 mt-1">
-                      Click &ldquo;+ New Bill for Patient&rdquo; above to generate an itemized ₹
+                      Click &ldquo;+ New Bill for Patient&rdquo; above to generate an itemized $
                       invoice.
                     </p>
                   </div>
@@ -704,13 +705,13 @@ export function PatientEmrTab({
                               </span>
                             </div>
                             <p className="text-[11px] sm:text-xs text-slate-600">
-                              {inv.items.map((i) => `${i.name} (${formatINR(i.amount)})`).join(' · ')}
+                              {inv.items.map((i) => `${i.name} (${formatCurrency(i.amount)})`).join(' · ')}
                             </p>
                           </div>
 
                           <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                             <span className="text-sm sm:text-base font-bold text-[#0F172A] tabular-nums">
-                              {formatINR(inv.total)}
+                              {formatCurrency(inv.total)}
                             </span>
                             <a
                               href={waHref}

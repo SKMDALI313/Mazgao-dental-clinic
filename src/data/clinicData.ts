@@ -7,14 +7,14 @@ export interface TreatmentItem {
 
 export const CLINIC_INFO = {
   name: 'Care Dental Clinic',
-  shortAddress: 'Mazagaon Mansion, Dr. Mascarenhas Road, Mazgaon',
-  fullAddress: 'Mazagaon Mansion, Dr. Mascarenhas Road, Anjeer Wadi, Mazgaon, Mumbai',
-  neighborhood: 'Mazgaon & Byculla, Mumbai',
-  phoneDisplay: '+91 91676 66796',
-  phoneHref: 'tel:+919167666796',
-  whatsappNumber: '919167666796',
+  shortAddress: '123 Wellness Plaza, Central Avenue',
+  fullAddress: '123 Wellness Plaza, Central Avenue, Park Street, Demo City',
+  neighborhood: 'Central District, Demo City',
+  phoneDisplay: '+1 (555) 234-5678',
+  phoneHref: 'tel:+15552345678',
+  whatsappNumber: '15552345678',
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Mazagaon+Mansion,+Dr.+Mascarenhas+Road,+Anjeer+Wadi,+Mazgaon,+Mumbai',
+    'https://www.google.com/maps/search/?api=1&query=123+Wellness+Plaza,+Central+Avenue,+Demo+City',
 };
 
 export const CLINIC_HOURS_TABLE = [
@@ -247,7 +247,7 @@ export function formatIsoDateReadable(isoDate: string): string {
   const parts = parseIsoDateParts(isoDate);
   if (!parts) return isoDate;
   const dt = new Date(Date.UTC(parts.year, parts.month - 1, parts.day));
-  return new Intl.DateTimeFormat('en-IN', {
+  return new Intl.DateTimeFormat('en-US', {
     weekday: 'short',
     day: 'numeric',
     month: 'short',

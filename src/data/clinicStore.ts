@@ -10,7 +10,7 @@ export type ClinicStatusOverride = 'auto' | 'open' | 'closed';
 export type AppointmentSource = 'Website' | 'Walk-In';
 export type AppointmentStatus = 'Pending' | 'Confirmed' | 'Completed' | 'Cancelled';
 export type BillStatus = 'Paid' | 'Pending' | 'Unbilled';
-export type PaymentMode = 'Cash' | 'UPI / GPay' | 'Card';
+export type PaymentMode = 'Card' | 'Apple Pay / Zelle' | 'Cash';
 export type InvoicePaymentStatus = 'Paid' | 'Pending';
 
 export interface PatientVisit {
@@ -82,19 +82,19 @@ export interface ClinicDatabase {
 }
 
 export const BILLING_PRESETS: Array<{ name: string; amount: number }> = [
-  { name: 'Consultation', amount: 300 },
-  { name: 'Scaling & Polishing', amount: 1200 },
-  { name: 'Root Canal (RCT)', amount: 4500 },
-  { name: 'Composite Filling', amount: 1000 },
-  { name: 'Digital X-Ray (RVG)', amount: 400 },
-  { name: 'Zirconia Crown', amount: 6500 },
+  { name: 'Consultation', amount: 65 },
+  { name: 'Scaling & Polishing', amount: 120 },
+  { name: 'Root Canal (RCT)', amount: 450 },
+  { name: 'Composite Filling', amount: 180 },
+  { name: 'Digital X-Ray (RVG)', amount: 45 },
+  { name: 'Zirconia Crown', amount: 850 },
 ];
 
-const STORAGE_KEY = 'care_dental_clinic_db_v2';
+const STORAGE_KEY = 'care_dental_clinic_db_v3';
 
 export function normalizeMobile(input: string): string {
   const digits = input.replace(/\D/g, '');
-  if (digits.length > 10 && digits.startsWith('91')) {
+  if (digits.length > 10 && digits.startsWith('1')) {
     return digits.slice(-10);
   }
   return digits.slice(0, 10);
@@ -103,7 +103,7 @@ export function normalizeMobile(input: string): string {
 export function formatMobileDisplay(mobile10: string): string {
   const clean = normalizeMobile(mobile10);
   if (clean.length !== 10) return mobile10;
-  return `+91 ${clean.slice(0, 5)} ${clean.slice(5)}`;
+  return `+1 (${clean.slice(0, 3)}) ${clean.slice(3, 6)}-${clean.slice(6)}`;
 }
 
 export function findSimilarPatients(
@@ -154,10 +154,10 @@ export function findSimilarPatients(
   return { exactMobileMatch, exactNameMatches, similarNameMatches };
 }
 
-export function formatINR(amount: number): string {
-  return new Intl.NumberFormat('en-IN', {
+export function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'INR',
+    currency: 'USD',
     maximumFractionDigits: 0,
   }).format(Math.max(0, Math.round(amount)));
 }
@@ -215,9 +215,9 @@ function createSeedDatabase(): ClinicDatabase {
   const patients: PatientRecord[] = [
     {
       id: 'pat-1',
-      name: 'Aarav Deshmukh',
-      mobile: '9820411234',
-      email: 'aarav.deshmukh@example.com',
+      name: 'Daniel Carter',
+      mobile: '5552341123',
+      email: 'daniel.carter@example.com',
       age: '34',
       gender: 'Male',
       createdAtIso: d185Ago,
@@ -249,9 +249,9 @@ function createSeedDatabase(): ClinicDatabase {
     },
     {
       id: 'pat-2',
-      name: 'Neha Patwardhan',
-      mobile: '9867455678',
-      email: 'neha.patwardhan@example.com',
+      name: 'Emily Brooks',
+      mobile: '5553895678',
+      email: 'emily.brooks@example.com',
       age: '26',
       gender: 'Female',
       createdAtIso: d14Ago,
@@ -273,7 +273,7 @@ function createSeedDatabase(): ClinicDatabase {
     {
       id: 'pat-3',
       name: 'Farah Merchant',
-      mobile: '9821567890',
+      mobile: '5554127890',
       email: 'farah.merchant@example.com',
       age: '29',
       gender: 'Female',
@@ -296,7 +296,7 @@ function createSeedDatabase(): ClinicDatabase {
           visitTime: '06:00 PM',
           problem: 'Severe throbbing ache in lower left molar on biting.',
           solution: 'Painless rotary Root Canal (RCT) obturation completed under local anesthesia.',
-          notes: 'Tab Ketorol SOS if mild soreness; scheduled for permanent Zirconia Crown impression.',
+          notes: 'Ibuprofen 400mg PRN if mild soreness; scheduled for permanent Zirconia Crown impression.',
           nextFollowUpIso: d15AgoFollowUp,
           billStatus: 'Pending',
           invoiceId: 'inv-104',
@@ -305,9 +305,9 @@ function createSeedDatabase(): ClinicDatabase {
     },
     {
       id: 'pat-4',
-      name: 'Suresh Shetty',
-      mobile: '9819822345',
-      email: 'suresh.shetty@example.com',
+      name: 'Marcus Bennett',
+      mobile: '5556782345',
+      email: 'marcus.bennett@example.com',
       age: '52',
       gender: 'Male',
       createdAtIso: d125Ago,
@@ -317,7 +317,7 @@ function createSeedDatabase(): ClinicDatabase {
           visitNumber: 1,
           visitDateIso: d125Ago,
           visitTime: '01:00 PM',
-          problem: 'Tea/coffee staining and generalized plaque accumulation.',
+          problem: 'Coffee staining and generalized plaque accumulation.',
           solution: 'Full-mouth Scaling & Polishing + clinical shade evaluation.',
           notes: 'Recommended routine 4-month periodontal review.',
           billStatus: 'Paid',
@@ -327,9 +327,9 @@ function createSeedDatabase(): ClinicDatabase {
     },
     {
       id: 'pat-5',
-      name: 'Zoya Shaikh',
-      mobile: '9769344556',
-      email: 'zoya.shaikh@example.com',
+      name: 'Sophia Hayes',
+      mobile: '5557904556',
+      email: 'sophia.hayes@example.com',
       age: '41',
       gender: 'Female',
       createdAtIso: d210Ago,
@@ -354,8 +354,8 @@ function createSeedDatabase(): ClinicDatabase {
     {
       id: 'appt-1',
       patientId: 'pat-1',
-      patientName: 'Aarav Deshmukh',
-      mobile: '9820411234',
+      patientName: 'Daniel Carter',
+      mobile: '5552341123',
       treatment: 'General Checkup & Scaling',
       dateIso: dToday,
       timeSlot: '11:30 AM',
@@ -366,8 +366,8 @@ function createSeedDatabase(): ClinicDatabase {
     {
       id: 'appt-2',
       patientId: 'pat-2',
-      patientName: 'Neha Patwardhan',
-      mobile: '9867455678',
+      patientName: 'Emily Brooks',
+      mobile: '5553895678',
       treatment: 'Braces & Clear Aligners',
       dateIso: dToday,
       timeSlot: '5:30 PM',
@@ -379,7 +379,7 @@ function createSeedDatabase(): ClinicDatabase {
       id: 'appt-3',
       patientId: 'pat-3',
       patientName: 'Farah Merchant',
-      mobile: '9821567890',
+      mobile: '5554127890',
       treatment: 'Dental Implants & Crowns',
       dateIso: dTomorrow,
       timeSlot: '6:00 PM',
@@ -390,8 +390,8 @@ function createSeedDatabase(): ClinicDatabase {
     {
       id: 'appt-4',
       patientId: 'pat-4',
-      patientName: 'Suresh Shetty',
-      mobile: '9819822345',
+      patientName: 'Marcus Bennett',
+      mobile: '5556782345',
       treatment: 'General Checkup & Scaling',
       dateIso: dToday,
       timeSlot: '6:30 PM',
@@ -406,17 +406,17 @@ function createSeedDatabase(): ClinicDatabase {
       id: 'inv-102',
       invoiceNumber: 'CDC-2026-105',
       patientId: 'pat-1',
-      patientName: 'Aarav Deshmukh',
-      mobile: '9820411234',
+      patientName: 'Daniel Carter',
+      mobile: '5552341123',
       dateIso: dToday,
       items: [
-        { id: 'li-1', name: 'Consultation', amount: 300 },
-        { id: 'li-2', name: 'Composite Filling', amount: 1000 },
+        { id: 'li-1', name: 'Consultation', amount: 65 },
+        { id: 'li-2', name: 'Composite Filling', amount: 180 },
       ],
-      subtotal: 1300,
+      subtotal: 245,
       discount: 0,
-      total: 1300,
-      paymentMode: 'UPI / GPay',
+      total: 245,
+      paymentMode: 'Card',
       paymentStatus: 'Paid',
       createdAtIso: dToday,
     },
@@ -424,14 +424,14 @@ function createSeedDatabase(): ClinicDatabase {
       id: 'inv-103',
       invoiceNumber: 'CDC-2026-104',
       patientId: 'pat-2',
-      patientName: 'Neha Patwardhan',
-      mobile: '9867455678',
+      patientName: 'Emily Brooks',
+      mobile: '5553895678',
       dateIso: d14Ago,
-      items: [{ id: 'li-3', name: 'Consultation', amount: 300 }],
-      subtotal: 300,
+      items: [{ id: 'li-3', name: 'Consultation', amount: 65 }],
+      subtotal: 65,
       discount: 0,
-      total: 300,
-      paymentMode: 'UPI / GPay',
+      total: 65,
+      paymentMode: 'Apple Pay / Zelle',
       paymentStatus: 'Paid',
       createdAtIso: d14Ago,
     },
@@ -440,15 +440,15 @@ function createSeedDatabase(): ClinicDatabase {
       invoiceNumber: 'CDC-2026-103',
       patientId: 'pat-3',
       patientName: 'Farah Merchant',
-      mobile: '9821567890',
+      mobile: '5554127890',
       dateIso: d45Ago,
       items: [
-        { id: 'li-4', name: 'Root Canal (RCT)', amount: 4500 },
-        { id: 'li-5', name: 'Digital X-Ray (RVG)', amount: 400 },
+        { id: 'li-4', name: 'Root Canal (RCT)', amount: 450 },
+        { id: 'li-5', name: 'Digital X-Ray (RVG)', amount: 45 },
       ],
-      subtotal: 4900,
-      discount: 400,
-      total: 4500,
+      subtotal: 495,
+      discount: 45,
+      total: 450,
       paymentMode: 'Cash',
       paymentStatus: 'Pending',
       createdAtIso: d45Ago,
@@ -457,13 +457,13 @@ function createSeedDatabase(): ClinicDatabase {
       id: 'inv-105',
       invoiceNumber: 'CDC-2026-102',
       patientId: 'pat-4',
-      patientName: 'Suresh Shetty',
-      mobile: '9819822345',
+      patientName: 'Marcus Bennett',
+      mobile: '5556782345',
       dateIso: d125Ago,
-      items: [{ id: 'li-6', name: 'Scaling & Polishing', amount: 1200 }],
-      subtotal: 1200,
+      items: [{ id: 'li-6', name: 'Scaling & Polishing', amount: 120 }],
+      subtotal: 120,
       discount: 0,
-      total: 1200,
+      total: 120,
       paymentMode: 'Card',
       paymentStatus: 'Paid',
       createdAtIso: d125Ago,
@@ -472,14 +472,14 @@ function createSeedDatabase(): ClinicDatabase {
       id: 'inv-106',
       invoiceNumber: 'CDC-2026-101',
       patientId: 'pat-5',
-      patientName: 'Zoya Shaikh',
-      mobile: '9769344556',
+      patientName: 'Sophia Hayes',
+      mobile: '5557904556',
       dateIso: d210Ago,
-      items: [{ id: 'li-7', name: 'Zirconia Crown', amount: 6500 }],
-      subtotal: 6500,
-      discount: 500,
-      total: 6000,
-      paymentMode: 'UPI / GPay',
+      items: [{ id: 'li-7', name: 'Zirconia Crown', amount: 850 }],
+      subtotal: 850,
+      discount: 50,
+      total: 800,
+      paymentMode: 'Card',
       paymentStatus: 'Paid',
       createdAtIso: d210Ago,
     },
@@ -495,8 +495,7 @@ function createSeedDatabase(): ClinicDatabase {
 
 export function loadClinicDatabase(): ClinicDatabase {
   try {
-    // Also migrate v1 if v2 does not exist yet
-    const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem('care_dental_clinic_db_v1');
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       const seed = createSeedDatabase();
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
@@ -513,13 +512,12 @@ export function loadClinicDatabase(): ClinicDatabase {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
       return seed;
     }
-    // Ensure seeded emails exist if migrated from v1
     const defaultEmails: Record<string, string> = {
-      '9820411234': 'aarav.deshmukh@example.com',
-      '9867455678': 'neha.patwardhan@example.com',
-      '9821567890': 'farah.merchant@example.com',
-      '9819822345': 'suresh.shetty@example.com',
-      '9769344556': 'zoya.shaikh@example.com',
+      '5552341123': 'daniel.carter@example.com',
+      '5553895678': 'emily.brooks@example.com',
+      '5554127890': 'farah.merchant@example.com',
+      '5556782345': 'marcus.bennett@example.com',
+      '5557904556': 'sophia.hayes@example.com',
     };
     const hydratedPatients = parsed.patients.map((p) => ({
       ...p,
@@ -547,13 +545,13 @@ export function saveClinicDatabase(db: ClinicDatabase): void {
 
 export function buildPatientWhatsAppUrl(mobile10: string, message: string): string {
   const clean = normalizeMobile(mobile10);
-  return `https://wa.me/91${clean}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/1${clean}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildWhatsAppConfirmText(appt: AppointmentRecord): string {
   return (
     `Hello ${appt.patientName},\n\n` +
-    `Your appointment at *${CLINIC_INFO.name}* (Mazgaon, Mumbai) is *Confirmed*.\n` +
+    `Your appointment at *${CLINIC_INFO.name}* is *Confirmed*.\n` +
     `• Treatment: ${appt.treatment}\n` +
     `• Date: ${formatIsoDateReadable(appt.dateIso)}\n` +
     `• Time Slot: ${appt.timeSlot}\n` +
@@ -580,7 +578,7 @@ export function buildWhatsAppRecallText(
 
   return (
     `Hello ${patient.name},\n\n` +
-    `Warm greetings from *${CLINIC_INFO.name}*, Mazgaon! We wanted to gently remind you that ${daysPhrase}.${followUpLine}\n\n` +
+    `Warm greetings from *${CLINIC_INFO.name}*! We wanted to gently remind you that ${daysPhrase}.${followUpLine}\n\n` +
     `Routine dental checkups and ultrasonic scaling every 6 months help keep your teeth and gums healthy and pain-free.\n\n` +
     `Would you like us to reserve a convenient slot this week (Mon–Fri 11 AM–7:30 PM, Sat 11 AM–3:30 PM)? Call ${CLINIC_INFO.phoneDisplay} or reply here to confirm.`
   );
@@ -588,12 +586,12 @@ export function buildWhatsAppRecallText(
 
 export function buildWhatsAppInvoiceText(invoice: InvoiceRecord): string {
   const itemLines = invoice.items
-    .map((item) => `• ${item.name}: ₹${item.amount.toLocaleString('en-IN')}`)
+    .map((item) => `• ${item.name}: $${item.amount.toLocaleString('en-US')}`)
     .join('\n');
 
   const discountLine =
     invoice.discount > 0
-      ? `\nSubtotal: ₹${invoice.subtotal.toLocaleString('en-IN')}\nDiscount: -₹${invoice.discount.toLocaleString('en-IN')}`
+      ? `\nSubtotal: $${invoice.subtotal.toLocaleString('en-US')}\nDiscount: -$${invoice.discount.toLocaleString('en-US')}`
       : '';
 
   return (
@@ -606,7 +604,7 @@ export function buildWhatsAppInvoiceText(invoice: InvoiceRecord): string {
     `*Treatments / Services:*\n` +
     `${itemLines}` +
     `${discountLine}\n` +
-    `*Total ${invoice.paymentStatus === 'Paid' ? 'Paid' : 'Due'}: ₹${invoice.total.toLocaleString('en-IN')}*\n` +
+    `*Total ${invoice.paymentStatus === 'Paid' ? 'Paid' : 'Due'}: $${invoice.total.toLocaleString('en-US')}*\n` +
     `Payment Mode: ${invoice.paymentMode} (${invoice.paymentStatus})\n` +
     `--------------------------------\n` +
     `Thank you for trusting ${CLINIC_INFO.name}! For any post-care queries, call ${CLINIC_INFO.phoneDisplay}.`

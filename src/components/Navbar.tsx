@@ -35,6 +35,12 @@ export function Navbar({ onOpenAdmin, onOpenPatientPortal }: NavbarProps) {
             Treatments
           </a>
           <a
+            href="#before-after"
+            className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0D9488]/60 transition-colors whitespace-nowrap shrink-0 py-1"
+          >
+            Results
+          </a>
+          <a
             href="#why-choose-us"
             className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0D9488]/60 transition-colors whitespace-nowrap shrink-0 py-1"
           >
@@ -108,6 +114,13 @@ export function Navbar({ onOpenAdmin, onOpenPatientPortal }: NavbarProps) {
             className="block py-2 text-sm font-medium text-[#0F172A]"
           >
             Treatments
+          </a>
+          <a
+            href="#before-after"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-sm font-medium text-[#0F172A]"
+          >
+            Before &amp; After
           </a>
           <a
             href="#why-choose-us"

@@ -28,9 +28,9 @@ const CARE_PILLARS = [
   {
     id: 'convenient',
     number: '04',
-    title: 'Central Mazgaon & Byculla Access',
+    title: 'Central & Accessible Location',
     description:
-      'Located at Mazagaon Mansion on Dr. Mascarenhas Road, easily reachable from Anjeer Wadi, Dockyard Road, and Byculla.',
+      'Located at 123 Wellness Plaza on Central Avenue, easily reachable from Park Street and nearby transit hubs.',
     icon: MapPin,
   },
 ];
@@ -39,28 +39,28 @@ export function WhyChooseUs() {
   return (
     <section
       id="why-choose-us"
-      className="py-8 sm:py-20 bg-[#F0FDFA]/55 border-y border-slate-200/80"
+      className="py-5 sm:py-16 lg:py-20 bg-[#F0FDFA]/55 border-y border-slate-200/80"
     >
       <div className="max-w-6xl mx-auto px-3 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-start">
           {/* Left Editorial Intro + Custom Clinical SVG Illustration */}
           <div className="lg:col-span-5">
-            <p className="text-xs sm:text-sm font-semibold text-[#0D9488]">Why Choose Us</p>
-            <h2 className="mt-1 sm:mt-2 text-xl sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
+            <p className="text-[11px] sm:text-sm font-semibold text-[#0D9488]">Why Choose Us</p>
+            <h2 className="mt-0.5 sm:mt-2 text-lg sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
               Clinical Precision With a Calm Neighborhood Touch
             </h2>
-            <p className="mt-1.5 sm:mt-3 text-[13px] sm:text-base text-slate-600 leading-relaxed">
+            <p className="mt-1 sm:mt-3 text-xs sm:text-base text-slate-600 leading-relaxed">
               We designed Care Dental Clinic to feel organized, hygienic, and predictable—removing
               the guesswork and anxiety from routine and specialized dental visits.
             </p>
 
             {/* Clean Custom Clinical Hygiene SVG Graphic */}
-            <div className="mt-4 sm:mt-7 rounded-xl sm:rounded-2xl border border-teal-200/80 bg-white p-3.5 sm:p-6">
+            <div className="mt-3 sm:mt-7 rounded-xl sm:rounded-2xl border border-teal-200/80 bg-white p-2.5 sm:p-6">
               <svg
                 viewBox="0 0 360 150"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="w-full h-auto"
+                className="w-full max-h-24 sm:max-h-none h-auto"
                 role="img"
                 aria-label="Illustration of clinic hygiene, digital diagnostics, and patient comfort workflow"
               >
@@ -158,36 +158,29 @@ export function WhyChooseUs() {
           </div>
 
           {/* Right 2x2 Structured Pillars */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-5">
+          <div className="lg:col-span-7 grid grid-cols-2 gap-2 sm:gap-5">
             {CARE_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.id}
-                  className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 flex flex-col justify-between"
+                  className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-6 flex flex-col justify-between"
                 >
-                  <div className="flex items-start gap-3 sm:block">
-                    <div className="flex items-center justify-between gap-3 shrink-0">
-                      <span className="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#F0FDFA] text-[#0D9488] border border-teal-200/80">
-                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center justify-center w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#F0FDFA] text-[#0D9488] border border-teal-200/80">
+                        <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" aria-hidden="true" />
                       </span>
-                      <span className="hidden sm:inline text-xs font-semibold text-slate-400 tabular-nums">
+                      <span className="text-[10px] sm:text-xs font-semibold text-slate-400 tabular-nums">
                         {pillar.number}
                       </span>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2 sm:block">
-                        <h3 className="sm:mt-4 text-sm sm:text-lg font-semibold text-[#0F172A]">
-                          {pillar.title}
-                        </h3>
-                        <span className="sm:hidden text-[11px] font-semibold text-slate-400 tabular-nums">
-                          {pillar.number}
-                        </span>
-                      </div>
-                      <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        {pillar.description}
-                      </p>
-                    </div>
+                    <h3 className="mt-2 sm:mt-4 text-xs sm:text-lg font-semibold text-[#0F172A] leading-snug">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none">
+                      {pillar.description}
+                    </p>
                   </div>
                 </div>
               );

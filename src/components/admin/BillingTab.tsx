@@ -20,7 +20,7 @@ import {
   buildPatientWhatsAppUrl,
   buildWhatsAppInvoiceText,
   findSimilarPatients,
-  formatINR,
+  formatCurrency,
   formatMobileDisplay,
   getPatientLastVisit,
   normalizeMobile,
@@ -72,10 +72,10 @@ export function BillingTab({
 
   // Line items & totals
   const [items, setItems] = useState<InvoiceLineItem[]>([
-    { id: 'row-init-1', name: 'Consultation', amount: 300 },
+    { id: 'row-init-1', name: 'Consultation', amount: 65 },
   ]);
   const [discountInput, setDiscountInput] = useState('0');
-  const [paymentMode, setPaymentMode] = useState<PaymentMode>('UPI / GPay');
+  const [paymentMode, setPaymentMode] = useState<PaymentMode>('Card');
   const [paymentStatus, setPaymentStatus] = useState<InvoicePaymentStatus>('Paid');
   const [formError, setFormError] = useState('');
   const [receiptInvoice, setReceiptInvoice] = useState<InvoiceRecord | null>(null);
@@ -231,7 +231,7 @@ export function BillingTab({
     const cleanItems = items.filter((i) => i.name.trim().length > 0 && i.amount > 0);
 
     if (cleanItems.length === 0) {
-      setFormError('Add at least one treatment/service with a valid ₹ amount.');
+      setFormError('Add at least one treatment/service with a valid $ amount.');
       return null;
     }
 
@@ -285,7 +285,7 @@ export function BillingTab({
   function handleSaveAndPrint() {
     const cleanItems = items.filter((i) => i.name.trim().length > 0 && i.amount > 0);
     if (cleanItems.length === 0) {
-      setFormError('Add at least one treatment/service with a valid ₹ amount.');
+      setFormError('Add at least one treatment/service with a valid $ amount.');
       return;
     }
     if (
@@ -306,7 +306,7 @@ export function BillingTab({
   function handleWhatsAppGuardClick() {
     const cleanItems = items.filter((i) => i.name.trim().length > 0 && i.amount > 0);
     if (cleanItems.length === 0) {
-      setFormError('Add at least one treatment/service with a valid ₹ amount.');
+      setFormError('Add at least one treatment/service with a valid $ amount.');
       return;
     }
     if (selectionMode === 'existing' && !selectedPatient) {
@@ -380,7 +380,7 @@ export function BillingTab({
           <div className="space-y-3 sm:space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
               <h3 className="text-xs sm:text-sm font-bold text-[#0F172A]">
-                Treatments &amp; Services (₹ INR)
+                Treatments &amp; Services ($ USD)
               </h3>
               <span className="text-[11px] sm:text-xs text-slate-500">Quick-add charges:</span>
             </div>
@@ -395,7 +395,7 @@ export function BillingTab({
                 >
                   <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    {preset.name} – {formatINR(preset.amount)}
+                    {preset.name} – {formatCurrency(preset.amount)}
                   </span>
                 </button>
               ))}
@@ -424,10 +424,10 @@ export function BillingTab({
 
                   <div className="col-span-10 sm:col-span-4 flex items-center rounded-lg border border-slate-200 overflow-hidden focus-within:ring-2 focus-within:ring-[#0D9488]">
                     <span className="px-2.5 py-1.5 sm:px-3 sm:py-2 bg-slate-50 border-r border-slate-200 text-xs sm:text-sm font-semibold text-slate-600">
-                      ₹
+                      $
                     </span>
                     <input
-                      aria-label={`Amount in INR for item ${idx + 1}`}
+                      aria-label={`Amount in USD for item ${idx + 1}`}
                       type="text"
                       inputMode="numeric"
                       value={item.amount === 0 ? '' : String(item.amount)}
@@ -472,7 +472,7 @@ export function BillingTab({
                   htmlFor="bill-discount"
                   className="block text-[11px] sm:text-xs font-semibold text-[#0F172A] mb-1 sm:mb-1.5"
                 >
-                  Discount (₹)
+                  Discount ($)
                 </label>
                 <input
                   id="bill-discount"
@@ -497,9 +497,9 @@ export function BillingTab({
                   onChange={(e) => setPaymentMode(e.target.value as PaymentMode)}
                   className="w-full px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                 >
-                  <option value="UPI / GPay">UPI / GPay</option>
-                  <option value="Cash">Cash</option>
                   <option value="Card">Card</option>
+                  <option value="Apple Pay / Zelle">Apple Pay / Zelle</option>
+                  <option value="Cash">Cash</option>
                 </select>
               </div>
 
@@ -525,15 +525,15 @@ export function BillingTab({
             <div className="lg:col-span-5 rounded-xl border border-teal-200 bg-[#F0FDFA] p-3 sm:p-4 space-y-1.5 sm:space-y-2">
               <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-600 tabular-nums">
                 <span>Subtotal</span>
-                <span className="font-semibold text-[#0F172A]">{formatINR(subtotal)}</span>
+                <span className="font-semibold text-[#0F172A]">{formatCurrency(subtotal)}</span>
               </div>
               <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-600 tabular-nums">
                 <span>Discount</span>
-                <span className="font-semibold text-[#0F172A]">-{formatINR(discountValue)}</span>
+                <span className="font-semibold text-[#0F172A]">-{formatCurrency(discountValue)}</span>
               </div>
               <div className="pt-1.5 sm:pt-2 border-t border-teal-200 flex items-center justify-between tabular-nums">
                 <span className="text-xs sm:text-sm font-bold text-[#0F172A]">Total Payable</span>
-                <span className="text-lg sm:text-xl font-bold text-[#0D9488]">{formatINR(netTotal)}</span>
+                <span className="text-lg sm:text-xl font-bold text-[#0D9488]">{formatCurrency(netTotal)}</span>
               </div>
             </div>
           </div>
@@ -639,7 +639,7 @@ export function BillingTab({
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-bold text-[#0F172A] tabular-nums">
-                      {formatINR(inv.total)}
+                      {formatCurrency(inv.total)}
                     </p>
                     <button
                       type="button"
@@ -726,7 +726,7 @@ export function BillingTab({
                     </td>
 
                     <td className="py-3.5 px-4 text-right font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
-                      {formatINR(inv.total)}
+                      {formatCurrency(inv.total)}
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
@@ -982,7 +982,7 @@ export function BillingTab({
                 <thead>
                   <tr className="border-b border-slate-200 text-[11px] sm:text-xs text-slate-500">
                     <th className="py-2 text-left font-semibold">Treatment / Service</th>
-                    <th className="py-2 text-right font-semibold">Amount (₹)</th>
+                    <th className="py-2 text-right font-semibold">Amount ($)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -990,7 +990,7 @@ export function BillingTab({
                     <tr key={line.id}>
                       <td className="py-2 sm:py-2.5 text-[#0F172A]">{line.name}</td>
                       <td className="py-2 sm:py-2.5 text-right font-medium text-[#0F172A] tabular-nums">
-                        {formatINR(line.amount)}
+                        {formatCurrency(line.amount)}
                       </td>
                     </tr>
                   ))}
@@ -1000,12 +1000,12 @@ export function BillingTab({
               <div className="pt-2.5 sm:pt-3 border-t border-slate-200 space-y-1.5 text-xs sm:text-sm tabular-nums">
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal</span>
-                  <span>{formatINR(receiptInvoice.subtotal)}</span>
+                  <span>{formatCurrency(receiptInvoice.subtotal)}</span>
                 </div>
                 {receiptInvoice.discount > 0 && (
                   <div className="flex justify-between text-slate-600">
                     <span>Discount</span>
-                    <span>-{formatINR(receiptInvoice.discount)}</span>
+                    <span>-{formatCurrency(receiptInvoice.discount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-sm sm:text-base font-bold text-[#0F172A] pt-1.5 border-t border-slate-100">
@@ -1013,7 +1013,7 @@ export function BillingTab({
                     Total {receiptInvoice.paymentStatus === 'Paid' ? 'Paid' : 'Due'} (
                     {receiptInvoice.paymentMode})
                   </span>
-                  <span className="text-[#0D9488]">{formatINR(receiptInvoice.total)}</span>
+                  <span className="text-[#0D9488]">{formatCurrency(receiptInvoice.total)}</span>
                 </div>
               </div>
 

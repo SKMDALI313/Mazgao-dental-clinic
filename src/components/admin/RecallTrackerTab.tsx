@@ -5,6 +5,7 @@ import {
   type PatientRecord,
   buildPatientWhatsAppUrl,
   buildWhatsAppRecallText,
+  formatMobileDisplay,
   getPatientDaysSinceLastVisit,
   getPatientLastVisit,
   hasMissedFollowUp,
@@ -218,7 +219,7 @@ export function RecallTrackerTab({
                           {patient.name}
                         </button>
                         <p className="text-[11px] sm:text-xs text-slate-500 tabular-nums mt-0.5">
-                          +91 {patient.mobile}
+                          {formatMobileDisplay(patient.mobile)}
                         </p>
                       </div>
                       {renderInactivityBadge(daysAgo, missedFollowUp)}
@@ -299,7 +300,7 @@ export function RecallTrackerTab({
                             {patient.name}
                           </button>
                           <div className="text-xs text-slate-500 tabular-nums mt-0.5">
-                            +91 {patient.mobile}
+                            {formatMobileDisplay(patient.mobile)}
                           </div>
                         </td>
 

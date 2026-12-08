@@ -1,6 +1,6 @@
 {
   "name": "Care Dental Clinic",
-  "description": "Gentle, pain-free dental care in Central District, Demo City. Book appointments online or via WhatsApp for checkups, root canals, implants, and family dentistry.",
+  "description": "Gentle, pain-free dental care at 123 Wellness Plaza, Central District, Demo City. Online booking, Patient Portal, Before & After gallery, and Clinic Admin Dashboard by ~ Mohammad Ali.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
